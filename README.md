@@ -24,6 +24,8 @@ Open a friend's link a day late and you can still play their chart. Choose **Tod
 
 ### Puzzle feedback
 
+[What would you play after today's puzzle?](https://github.com/Lz020316/sundial-strait/issues/1) Pick a reaction or tell us what brought you back. Your GitHub username is public. You can skip the poll and keep playing.
+
 [Tell us which crossing stumped you](https://github.com/Lz020316/sundial-strait/issues/new?title=Puzzle%20feedback). Include the chart number or daily puzzle date and the move you tried. This is a public thread, so please leave out personal details.
 
 <br clear="right">
