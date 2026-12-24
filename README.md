@@ -16,7 +16,9 @@ Each crossing flips day and night. Take gold sun routes by day, blue moon routes
 
 Start with the first of 18 charts or try the **Daily challenge**. The daily puzzle changes at 00:00 UTC. Your completed charts and streak stay in this browser when local storage is available. No account, ads or in-game purchases.
 
-After you finish today's crossing, choose **Copy result** for a spoiler-free message with the puzzle date, crossing count, streak and a link to the current daily challenge. Paste it wherever you like. If copying is unavailable, select the text below the button.
+After you finish today's crossing, choose **Copy result** to share the date, crossing count, streak and a link to the exact puzzle you solved. The link leaves out your solution. If copying is unavailable, select the text below the button.
+
+Open a friend's link a day late and you can still play their chart. Choose **Today's puzzle** to return to the current one. Only puzzles finished on their own UTC day count toward your streak.
 
 ### Puzzle feedback
 
