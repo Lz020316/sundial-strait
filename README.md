@@ -1,5 +1,7 @@
 # Sundial Strait
 
+**[Play today's puzzle](https://lz020316.github.io/sundial-strait/#daily)** · [Start with the first chart](https://lz020316.github.io/sundial-strait/) · [Offline version and gameplay clip](https://github.com/Lz020316/sundial-strait/releases/latest)
+
 <img src="daily.jpg" width="240" align="right" alt="Ferry puzzle with a day route, moon gate and lighthouse">
 
 The lighthouse is one crossing away. Take it too early and you could strand your ferry.
