@@ -16,6 +16,8 @@ Each crossing flips day and night. Take gold sun routes by day, blue moon routes
 
 Start with the first of 18 charts or try the **Daily challenge**. The daily puzzle changes at 00:00 UTC. Your completed charts and streak stay in this browser when local storage is available. No account, ads or in-game purchases.
 
+After you finish today's crossing, choose **Copy result** for a spoiler-free message with the puzzle date, crossing count, streak and a link to the current daily challenge. Paste it wherever you like. If copying is unavailable, select the text below the button.
+
 ### Puzzle feedback
 
 [Tell us which crossing stumped you](https://github.com/Lz020316/sundial-strait/issues/new?title=Puzzle%20feedback). Include the chart number or daily puzzle date and the move you tried. This is a public thread, so please leave out personal details.
