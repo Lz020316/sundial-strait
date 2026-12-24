@@ -16,7 +16,7 @@ Each crossing flips day and night. Take gold sun routes by day, blue moon routes
 
 Start with the first of 18 charts or try the **Daily challenge**. The daily puzzle changes at 00:00 UTC. Your completed charts and streak stay in this browser when local storage is available. No account, ads or in-game purchases.
 
-After you finish today's crossing, choose **Copy result** to share the date, crossing count, streak and a link to the exact puzzle you solved. The link leaves out your solution. If copying is unavailable, select the text below the button.
+After you finish today's crossing, choose **Share** on supported devices to pick an app, or use **Copy result**. Your message includes the date, crossing count, streak and a link to the exact puzzle you solved. Your route stays secret. If copying is unavailable, select the text below the button.
 
 Open a friend's link a day late and you can still play their chart. Choose **Today's puzzle** to return to the current one. Only puzzles finished on their own UTC day count toward your streak.
 
@@ -28,7 +28,9 @@ Open a friend's link a day late and you can still play their chart. Choose **Tod
 
 ### For publishers
 
-A Friday newsletter should still make sense on Monday. [Chart 4](https://lz020316.github.io/sundial-strait/#chart-4) always opens the same seven crossings. For a fresh puzzle each day, use the [daily link](https://lz020316.github.io/sundial-strait/#daily).
+Try [Chart 4](https://lz020316.github.io/sundial-strait/#chart-4). Seven crossings, one solution. Now add one stop in [The Detour](https://lz020316.github.io/sundial-strait/#detour). Can you find both ways around the loop? The two links keep the same puzzles even if readers open a Friday newsletter on Monday.
+
+The live game runs in mobile and desktop browsers. The board uses JavaScript and SVG in a single HTML file, with no game engine, external asset downloads or backend. [Try today's challenge](https://lz020316.github.io/sundial-strait/#daily) or [preview three puzzles on paper](https://github.com/Lz020316/sundial-strait/releases/tag/paper-01).
 
 [Ask about a paid custom puzzle or non-exclusive licensing](https://github.com/Lz020316/sundial-strait/issues/new?title=Sundial%20Strait%20%7C%20Publishing%20enquiry&body=Where%20would%20the%20puzzle%20appear%2C%20and%20should%20it%20stay%20the%20same%20or%20change%20each%20day%3F%0A%0A). A sentence about where it would appear is enough. Enquiries are public, so leave out private details. Posting a request grants no publishing rights.
 
