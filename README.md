@@ -38,4 +38,18 @@ The live game runs in mobile and desktop browsers. The board uses JavaScript and
 
 [Ask about a paid custom puzzle or non-exclusive licensing](https://github.com/Lz020316/sundial-strait/issues/new?title=Sundial%20Strait%20%7C%20Publishing%20enquiry&body=Where%20would%20the%20puzzle%20appear%2C%20and%20should%20it%20stay%20the%20same%20or%20change%20each%20day%3F%0A%0A). A sentence about where it would appear is enough. Enquiries are public, so leave out private details. Posting a request grants no publishing rights.
 
+### Browser game compatibility
+
+What happens if a player can’t save a score? We tested the [Sundial Strait web build](https://github.com/Lz020316/sundial-strait/blob/7c0c14142cd8b3cb56e3fd2c3bd62f9eda8a43c0/docs/index.html) in two embedded frames, 380 × 780 and 960 × 540. Each run included getting stuck, undoing a move, finishing Chart 1, earning three stars on the daily puzzle and opening The Detour.
+
+| Storage condition | Could the player finish? | After refresh |
+| --- | --- | --- |
+| Available | Yes | Daily completion stayed marked |
+| Blocked by the frame | Yes, with a temporary progress notice | Completion cleared |
+| Save failed because storage was full (simulated) | Yes, with the same notice | Completion cleared |
+
+All six runs used simulated taps in Chromium 145 on 25 December 2026. The test used a local copy of the published file inside a simulated portal. Physical phones and other browsers remain untested.
+
+[Request a quote for a browser game compatibility check](https://github.com/Lz020316/sundial-strait/issues/new?title=Browser%20game%20embed%20check%20%E2%80%94%20quote%20request&body=Public%20game%20URL%20(optional)%3A%0AWhere%20it%20runs%20and%20the%20frame%20size%3A%0AWhat%20goes%20wrong%2C%20or%20what%20needs%20checking%3A%0A%0APlease%20leave%20out%20private%20links%2C%20credentials%20and%20personal%20details.%20This%20issue%20is%20public.). Tell us where the game runs and what fails. For one public build, we can provide a written test report with reproduction steps, affected frame sizes and a retest after a fix. Requests are public. Please leave out private links and credentials.
+
 This repository contains the playable web build. The game itself sends no gameplay data. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) logs visitors' IP addresses for security.
