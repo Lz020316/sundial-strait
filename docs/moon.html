@@ -70,7 +70,10 @@ h2{font-size:2rem;color:#ffda8c;margin:.25rem 0 1.5rem}
  section{align-self:start}.bar{flex-wrap:wrap;gap:8px}.bar button{min-width:68px;padding:0 8px}
 }
 @media(prefers-reduced-motion:reduce){.bob{animation:none}#boat{transition:none}}
-#grid{grid-template-columns:repeat(3,1fr)}</style>
+#grid{grid-template-columns:repeat(3,1fr)}#poll{display:inline-block;color:#aef2d6;font-weight:650;font-size:.9rem;padding:15px 4px 10px;text-underline-offset:3px}
+section:has(#poll:not([hidden])){padding-bottom:6px}
+section:has(#poll:not([hidden])) #message{min-height:1.4em}
+</style>
 <main>
   <header>
     <button id="charts"><svg viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>Charts</button>
@@ -113,6 +116,7 @@ h2{font-size:2rem;color:#ffda8c;margin:.25rem 0 1.5rem}
       <button id="undo">Undo</button><button id="reset">Restart</button><button id="hint">Hint</button>
       <button id="next" hidden>Next chart</button>
     </div>
+    <a id="poll" href="https://github.com/Lz020316/sundial-strait/issues/1" target="_blank" rel="noreferrer" hidden>Want more? Public GitHub poll ↗</a>
   </section>
 </main>
 <dialog aria-labelledby="heading">
@@ -224,11 +228,12 @@ function render(tip) {
   ][index]
   if(!possible.length) msg='Stranded! Undo a trip or ask for a hint.'
   if(tip) msg=tip.back?'Undo '+tip.back+(tip.back===1?' trip':' trips')+' to get back on course.':'Sail to the island with the gold ring.'
-  if(won) msg=completed.size===charts.length?'All '+charts.length+' charts complete. Welcome home!':'Safe in port! Every route sailed once.'
+  if(won) msg=completed.size===charts.length?'All '+charts.length+' charts complete!':'Safe in port! Every route sailed once.'
   el('message').textContent=msg
   el('undo').disabled=el('reset').disabled=trail.length===1
   el('hint').hidden=won
   el('next').hidden=!won
+  el('poll').hidden=!won || completed.size!==charts.length
   el('next').textContent=index===charts.length-1?'View charts':'Next chart'
 }
 

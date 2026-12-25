@@ -26,7 +26,7 @@ Open a friend's link a day late and you can still play their chart. Choose **Tod
 
 [Play three new charts](https://lz020316.github.io/sundial-strait/moon.html). Same islands, same lighthouse. One moon gate moves between charts. Does your first crossing still work?
 
-Each chart has one solution. Finish all three in one sitting. This set keeps your daily streak separate and resets when you reload.
+Each chart has one solution. After finishing the daily puzzle, choose **Play 3 more** to open Moon Shift in another tab. Finish all three in one sitting. At the end you can vote in the public GitHub poll or replay any chart. This set keeps your daily streak separate and resets when you reload.
 
 ### Puzzle feedback
 
