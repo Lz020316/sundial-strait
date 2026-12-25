@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>TV browser check · Sundial Strait</title>
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}
+html{min-height:100%;background:#07283d;color:#fff7d7;font:18px/1.35 system-ui,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at top left,#125369,transparent 75%);min-height:100vh;padding:4vh 6vw}
+main{max-width:57em;margin:auto}
+header{margin-bottom:1.2em}
+header b{font-size:.78em;text-transform:uppercase;letter-spacing:.19em;color:#ffd16e}
+h1,h2,p{margin:0}
+h1{font-size:2.15em;letter-spacing:-.04em}
+section{display:flex;align-items:center;justify-content:space-between}
+figure{margin:0;width:31%;position:relative}
+video{display:block;width:100%;border-radius:1em;background:#052237}
+button{width:100%;font:inherit;font-weight:750;color:#07283d;background:#ffd16e;border:0;border-radius:.65em;min-height:48px;padding:.65em .5em;margin-top:.65em;cursor:pointer}
+button:focus{outline:3px solid white;outline-offset:4px}
+button[aria-disabled=true]{background:#8ac5bc;cursor:default}
+article{width:62%}
+.group{border-top:1px solid #66929c;padding:.85em 0}
+h2{font-size:1.05em}
+p,footer{color:#c3e1e1}
+p{margin:.23em 0;font-size:.95em}
+output{display:block;color:#ffd16e;font-weight:700;min-height:1.35em}
+.active{color:#80ebc1}
+footer{margin-top:1.3em;font-size:.86em;border-top:1px solid #66929c;padding-top:1em}
+@media(min-width:1050px){html{font-size:1.6vw;font-size:min(1.65vw,3vh)}}
+@media(min-width:731px) and (max-height:590px){
+ html{font-size:16px}body{padding:2vh 6vw}
+ header{margin-bottom:.7em}h1{font-size:1.7em}figure{max-width:56vh}
+ .group{padding:.58em 0}footer{margin-top:.65em;padding-top:.65em}
+}
+@media(min-width:731px) and (max-height:450px){
+ html{font-size:14px}header b{float:right}figure{max-width:53vh}
+}
+@media(max-width:730px){
+ html{font-size:16px}body{padding:1.25em}h1{font-size:1.8em}
+ section{display:block}article{width:100%}header,footer{margin-bottom:.75em}
+ figure{display:flex;width:100%;align-items:center;margin-bottom:1em}
+ video{width:30%;max-width:8em}button{margin:0 0 0 1em;flex:1}footer{margin-top:.35em}
+}
+</style>
+<main>
+  <header><b>Sundial Strait</b><h1>TV browser check</h1></header>
+  <noscript>Enable JavaScript to run these checks.</noscript>
+  <section aria-label="Browser tests">
+    <figure>
+      <video id="clip" muted playsinline preload="none" poster="icon.png" aria-label="Silent sample of the ferry puzzle"></video>
+      <button id="play" type="button" autofocus disabled>Play 4-second clip</button>
+    </figure>
+    <article>
+      <div class="group">
+        <h2>Remote or keyboard</h2>
+        <p>Press an arrow. Some TVs use it to move focus.</p>
+        <output id="key">Waiting for an arrow</output>
+      </div>
+      <div class="group">
+        <h2>Gamepad</h2>
+        <p>Press a controller button, then move the left stick.</p>
+        <output id="pad">Checking input…</output>
+      </div>
+      <div class="group">
+        <h2>H.264 video</h2>
+        <p>Choose Play and watch the silent ferry puzzle.</p>
+        <output id="result">Ready · 640 × 640</output>
+      </div>
+    </article>
+  </section>
+  <footer>
+    <strong id="apis"></strong>
+    <p>These checks run on this page. No input is sent. A video file can play even if live streaming fails.</p>
+  </footer>
+</main>
+<script src="tv.js"></script>
+</html>

@@ -46,6 +46,10 @@ The live game runs in mobile and desktop browsers. The board uses JavaScript and
 
 ### Browser game compatibility
 
+**[Run the TV browser check](https://lz020316.github.io/sundial-strait/tv.html)** on the screen where you play. Try an arrow key, a gamepad button and a four-second H.264 clip. An arrow can move focus even if the browser never sees a gamepad. The page reports these separately and sends no input data.
+
+This checks playback of a short video file and displays which browser APIs are present. It does not connect to a gaming PC or measure stream quality. A TV's built-in browser and an app's embedded browser can give different results.
+
 What happens if a player can’t save a score? We tested the [Sundial Strait web build](https://github.com/Lz020316/sundial-strait/blob/7c0c14142cd8b3cb56e3fd2c3bd62f9eda8a43c0/docs/index.html) in two embedded frames, 380 × 780 and 960 × 540. Each run included getting stuck, undoing a move, finishing Chart 1, earning three stars on the daily puzzle and opening The Detour.
 
 | Storage condition | Could the player finish? | After refresh |
