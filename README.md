@@ -22,6 +22,12 @@ Choose **Share** on supported devices or **Copy result**. The message includes t
 
 Open a friend's link a day late and you can still play their chart. Choose **Today's puzzle** to return to the current one. Only puzzles finished on their own UTC day count toward your streak.
 
+### Moon Shift
+
+[Play three new charts](https://lz020316.github.io/sundial-strait/moon.html). Same islands, same lighthouse. One moon gate moves between charts. Does your first crossing still work?
+
+Each chart has one solution. Finish all three in one sitting. This set keeps your daily streak separate and resets when you reload.
+
 ### Puzzle feedback
 
 [What would you play after today's puzzle?](https://github.com/Lz020316/sundial-strait/issues/1) Pick a reaction or tell us what brought you back. Your GitHub username is public. You can skip the poll and keep playing.

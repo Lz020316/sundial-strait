@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moon Shift · Sundial Strait</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.35 system-ui,sans-serif;color:#fff7d7;background:#07283d;--sun:#ffd16e;--ink:#0d3142}
+body,h1,h2{margin:0}
+main{isolation:isolate;--sky:clamp(81px,16svh,146px);min-height:100svh;display:flex;align-items:center;flex-direction:column;position:relative;overflow:hidden;background:linear-gradient(#198f9c,#116580 49%,#0f4966 77%,#082a43)}
+main:before,main:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+main:before{background:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjgwIDIxMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGRlZnM+CiAgICA8cGF0aCBpZD0iZmlyIiBkPSJNMCAwbC0xMS0yIDctMTNoLTRsNi0xMGgtNGw2LTE0IDYgMTRIMmw2IDEwSDRMMTEtMnoiLz4KICAgIDxnIGlkPSJoZWFkIj4KICAgICAgPHBhdGggZD0iTTAgMTc2VjY1TDkxIDEwNCAxMTggMTIzIDE2NSAxMTQgMjQyIDE1NCAyODggMTU5IDMwMyAxNjZaIi8+CiAgICAgIDx1c2UgaHJlZj0iI2ZpciIgeD0iMzAiIHk9IjEwNSIvPjx1c2UgaHJlZj0iI2ZpciIgeD0iNTYiIHk9IjExNSIvPjx1c2UgaHJlZj0iI2ZpciIgeD0iNzkiIHk9IjExNyIvPgogICAgICA8dXNlIGhyZWY9IiNmaXIiIHg9IjkxIiB5PSIxMTIiLz48dXNlIGhyZWY9IiNmaXIiIHg9IjEyMCIgeT0iMTM2Ii8+PHVzZSBocmVmPSIjZmlyIiB4PSIxNDEiIHk9IjEyOCIvPgogICAgICA8dXNlIGhyZWY9IiNmaXIiIHg9IjE2OCIgeT0iMTMyIi8+PHVzZSBocmVmPSIjZmlyIiB4PSIxOTIiIHk9IjE0MiIvPjx1c2UgaHJlZj0iI2ZpciIgeD0iMjAzIiB5PSIxNDQiLz4KICAgICAgPHVzZSBocmVmPSIjZmlyIiB4PSIyMjIiIHk9IjE1MiIvPgogICAgPC9nPgogIDwvZGVmcz4KICA8cGF0aCBkPSJNMCA4MEwxMjUgNTEgMjU4IDExNSAzMjIgOTUgNDExIDE1MyA1ODcgMTY2IDY4NSAxNTggNzgwIDE2NCA5MzAgMTA4IDk2NSAxMTcgMTA1MCA2OSAxMDg0IDgwIDExMjAgNjEgMTE1MCA5MSAxMjgwIDQ2VjE3MEgwWiIgZmlsbD0iIzg1NTk3NCIgb3BhY2l0eT0iLjUyIi8+CiAgPHBhdGggZD0iTTAgNjBMMTQ0IDEwMiAxOTQgODEgMjM3IDExNiAyNTggMTA3IDI5MCAxNDkgMzY1IDE0NiA0NTcgMTYyIDUyOSAxNjcgODc0IDE2NyA5MjIgMTUwIDk2NyAxNDYgMTA4MCAxMDYgMTE0NCA4OSAxMTkwIDExNyAxMjgwIDI4VjE3MEgwWiIgZmlsbD0iIzM1NTQ3NiIgb3BhY2l0eT0iLjc4Ii8+CiAgPGcgZmlsbD0iIzE5NDE1OCI+PHVzZSBocmVmPSIjaGVhZCIvPjx1c2UgaHJlZj0iI2hlYWQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyODAgMTIpIHNjYWxlKC0xLjIgLjk0KSIvPjwvZz4KICA8ZyBmaWxsPSIjMGMzNTQ4Ij48dXNlIGhyZWY9IiNoZWFkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDYpIHNjYWxlKC42MyAxLjA2KSIvPjx1c2UgaHJlZj0iI2hlYWQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyODAgLTIyKSBzY2FsZSgtLjU3IDEuMykiLz48L2c+CiAgPHBhdGggc3Ryb2tlPSIjZmZlYWFlIiBkPSJNMTgwIDE4MmgxMjhtNjAwLTdoMTQybS00MDAgNmgxMDFtLTg3IDZoNjZtLTQ1IDdoMzBtLTU0OC0xOGgxMThtNjcyIDZoMjUwTTI0MCAxOTdoMTIwbS0zMDktM2g4MG05MTcgOGg2NSIgb3BhY2l0eT0iLjYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTIzNCA0NXExMS01IDIyIDcgNS0xNSAxOS0xNU0yODAgNjdxNy0zIDE1IDUgMy05IDEyLTExTTk4MCA0N3ExMy02IDIxIDcgNy0xMSAxOS05IiBzdHJva2U9IiMzNTNiNTMiIHN0cm9rZS13aWR0aD0iMy44IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==') center top/100% calc(var(--sky)*1.25) no-repeat,radial-gradient(circle at 74% 65%,#ffefad 0 20px,transparent 21px) top/100% var(--sky) no-repeat,linear-gradient(#fa906b,#ffcf8c 83%,#ffe8ab) top/100% var(--sky) no-repeat}
+main:after{top:calc(var(--sky) + 14px);opacity:.22;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='383' height='187'%3E%3Cpath fill='none' stroke='%238ddccd' stroke-linecap='round' stroke-width='2' d='M10 35h37m8 0h6m-36 8h12m94 49h50m-43 6h26m129-40h43m-25 7h6m-92 87h15m-32 5h40m-202-26h10m263 19h17m-128-135h15'/%3E%3C/svg%3E")}
+main.night{background:linear-gradient(#1e4a78,#193b68 49%,#102849 80%,#091a34)}
+.night:before{background:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjgwIDIxMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgPGRlZnM+CiAgICA8cGF0aCBpZD0iZmlyIiBkPSJNMCAwbC0xMS0yIDctMTNoLTRsNi0xMGgtNGw2LTE0IDYgMTRIMmw2IDEwSDRMMTEtMnoiLz4KICAgIDxnIGlkPSJoZWFkIj4KICAgICAgPHBhdGggZD0iTTAgMTc2VjY1TDkxIDEwNCAxMTggMTIzIDE2NSAxMTQgMjQyIDE1NCAyODggMTU5IDMwMyAxNjZaIi8+CiAgICAgIDx1c2UgaHJlZj0iI2ZpciIgeD0iMzAiIHk9IjEwNSIvPjx1c2UgaHJlZj0iI2ZpciIgeD0iNTYiIHk9IjExNSIvPjx1c2UgaHJlZj0iI2ZpciIgeD0iNzkiIHk9IjExNyIvPgogICAgICA8dXNlIGhyZWY9IiNmaXIiIHg9IjkxIiB5PSIxMTIiLz48dXNlIGhyZWY9IiNmaXIiIHg9IjEyMCIgeT0iMTM2Ii8+PHVzZSBocmVmPSIjZmlyIiB4PSIxNDEiIHk9IjEyOCIvPgogICAgICA8dXNlIGhyZWY9IiNmaXIiIHg9IjE2OCIgeT0iMTMyIi8+PHVzZSBocmVmPSIjZmlyIiB4PSIxOTIiIHk9IjE0MiIvPjx1c2UgaHJlZj0iI2ZpciIgeD0iMjAzIiB5PSIxNDQiLz4KICAgICAgPHVzZSBocmVmPSIjZmlyIiB4PSIyMjIiIHk9IjE1MiIvPgogICAgPC9nPgogIDwvZGVmcz4KICA8cGF0aCBkPSJNMCA4MEwxMjUgNTEgMjU4IDExNSAzMjIgOTUgNDExIDE1MyA1ODcgMTY2IDY4NSAxNTggNzgwIDE2NCA5MzAgMTA4IDk2NSAxMTcgMTA1MCA2OSAxMDg0IDgwIDExMjAgNjEgMTE1MCA5MSAxMjgwIDQ2VjE3MEgwWiIgZmlsbD0iIzg1NTk3NCIgb3BhY2l0eT0iLjUyIi8+CiAgPHBhdGggZD0iTTAgNjBMMTQ0IDEwMiAxOTQgODEgMjM3IDExNiAyNTggMTA3IDI5MCAxNDkgMzY1IDE0NiA0NTcgMTYyIDUyOSAxNjcgODc0IDE2NyA5MjIgMTUwIDk2NyAxNDYgMTA4MCAxMDYgMTE0NCA4OSAxMTkwIDExNyAxMjgwIDI4VjE3MEgwWiIgZmlsbD0iIzM1NTQ3NiIgb3BhY2l0eT0iLjc4Ii8+CiAgPGcgZmlsbD0iIzE5NDE1OCI+PHVzZSBocmVmPSIjaGVhZCIvPjx1c2UgaHJlZj0iI2hlYWQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyODAgMTIpIHNjYWxlKC0xLjIgLjk0KSIvPjwvZz4KICA8ZyBmaWxsPSIjMGMzNTQ4Ij48dXNlIGhyZWY9IiNoZWFkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDYpIHNjYWxlKC42MyAxLjA2KSIvPjx1c2UgaHJlZj0iI2hlYWQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyODAgLTIyKSBzY2FsZSgtLjU3IDEuMykiLz48L2c+CiAgPHBhdGggc3Ryb2tlPSIjZmZlYWFlIiBkPSJNMTgwIDE4MmgxMjhtNjAwLTdoMTQybS00MDAgNmgxMDFtLTg3IDZoNjZtLTQ1IDdoMzBtLTU0OC0xOGgxMThtNjcyIDZoMjUwTTI0MCAxOTdoMTIwbS0zMDktM2g4MG05MTcgOGg2NSIgb3BhY2l0eT0iLjYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTIzNCA0NXExMS01IDIyIDcgNS0xNSAxOS0xNU0yODAgNjdxNy0zIDE1IDUgMy05IDEyLTExTTk4MCA0N3ExMy02IDIxIDcgNy0xMSAxOS05IiBzdHJva2U9IiMzNTNiNTMiIHN0cm9rZS13aWR0aD0iMy44IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==') center top/100% calc(var(--sky)*1.25) no-repeat,radial-gradient(circle at 74% 65%,#fffbd6 0 20px,transparent 21px) top/100% var(--sky) no-repeat,radial-gradient(white .6px,transparent 1.4px) top/73px 47px repeat-x,linear-gradient(#172044,#665985 70%,#ba9397) top/100% var(--sky) no-repeat}
+header{height:var(--sky);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(95%,1100px);padding-bottom:1.2rem}
+h1,h2{font:bold italic clamp(1.85rem,5.6vw,4.4rem)/1 Georgia,serif;letter-spacing:-.05em;color:var(--ink)}
+.night h1{color:#fff5cc}
+button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:0;border-radius:14px;background:#0c3249;color:#fff3cf;box-shadow:0 3px 0 #041f32;cursor:pointer;font:700 1rem system-ui;padding:0 16px;touch-action:manipulation}
+button:not(:disabled):hover{filter:brightness(1.18)}
+button:not(:disabled):active{transform:translateY(2px)}
+button:disabled{color:#b2c2c5;opacity:.78;cursor:default}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+[hidden]{display:none!important}
+header button{justify-self:start}
+#help,#close{padding:0;justify-self:end;border-radius:50%;width:44px;font:bold 1.6rem Georgia}
+#charts svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+#voyage{display:flex;gap:16px;justify-content:center;align-items:center;font-weight:700;font-size:clamp(.9rem,2.1vw,1.08rem);margin:18px 0 0;text-shadow:0 1px 3px #143249}
+#left{border-left:1px solid #ade1da;padding-left:16px}
+#board{position:relative;width:min(99%,max(355px,(100svh - var(--sky) - 180px)*1.315),880px);aspect-ratio:600/456;margin:auto 0}
+#sea,#targets{position:absolute;inset:0;width:100%;height:100%}
+#targets button{position:absolute;translate:-50% -50%;width:16%;height:22%;border-radius:50%;background:none;box-shadow:none;padding:0;-webkit-tap-highlight-color:transparent}
+#targets button:disabled{pointer-events:none}
+#boat{transition:transform .36s cubic-bezier(.18,.7,.34,1);filter:drop-shadow(0 2px 2px #19374365)}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) rotate(3deg)}}
+.ring{fill:#96ffdc22;stroke:#afffe0;stroke-width:4}
+.hinted{stroke:#ffce56;stroke-width:7;fill:#ffe97966}
+section{text-align:center;padding:4px 12px max(18px,2svh)}
+#message{min-height:2.8em;display:flex;align-items:center;justify-content:center;max-width:550px;margin:auto;font-weight:600;text-wrap:balance;font-size:clamp(1rem,2.25vw,1.12rem)}
+.bar{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:10px}
+.bar button,#grid button{background:#f8efcf;color:#112f45;box-shadow:0 4px 0 #b3997b;font-weight:750;min-width:96px}
+#hint,#next,#grid .done{background:var(--sun);box-shadow:0 4px 0 #ba7431}
+dialog{width:min(92vw,450px);background:#0c3249;color:#fff7d8;border:2px solid #91cfbf;padding:26px;border-radius:22px}
+dialog::backdrop{background:#031833ba}
+h2{font-size:2rem;color:#ffda8c;margin:.25rem 0 1.5rem}
+#close{float:right;border:1px solid #82b9bc}
+#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+#grid button{min-width:0;padding:0}
+#grid button[aria-current=true]{outline:2px solid white;outline-offset:3px}
+@media(max-width:720px){
+ main{--sky:clamp(85px,15svh,120px)}
+ header{padding-bottom:1.5rem}
+ #charts{padding:0 10px;font-size:.9rem}
+ #charts svg{display:none}
+ main:before,main.night:before{background-position:center top,center 6px,center top,center top}
+ #grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:520px){
+ header{width:94%} h1{font-size:6.65vw}
+ #charts{padding:0 8px}
+ .bar{gap:8px}.bar button{min-width:0;padding-inline:14px}
+ #voyage{font-size:.9rem;gap:10px} #left{padding-left:10px}
+}
+@media(max-height:565px) and (min-aspect-ratio:4/3){
+ main{--sky:68px;display:grid;grid-template-columns:60% 40%;grid-template-rows:68px 1fr 3fr}
+ header{grid-column:1/3;margin:auto;padding-bottom:7px}
+ h1{font-size:2rem}
+ #board{grid-column:1;grid-row:2/4;width:min(100%,(100svh - 69px)*1.315);justify-self:center}
+ #voyage{flex-direction:column;gap:0;align-self:end}#left{border:none;padding:0}
+ section{align-self:start}.bar{flex-wrap:wrap;gap:8px}.bar button{min-width:68px;padding:0 8px}
+}
+@media(prefers-reduced-motion:reduce){.bob{animation:none}#boat{transition:none}}
+#grid{grid-template-columns:repeat(3,1fr)}</style>
+<main>
+  <header>
+    <button id="charts"><svg viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>Charts</button>
+    <h1>Moon Shift</h1>
+    <button id="help" aria-label="How to play">?</button>
+  </header>
+  <div id="voyage"><span id="chart"></span><span id="left"></span></div>
+  <div id="board" role="group" aria-label="Ferry routes">
+    <svg id="sea" aria-hidden="true" viewBox="0 0 600 456">
+      <defs>
+        <g id="sun" fill="currentColor"><circle r="6"/><path d="M0 -9v-4M0 9v4M9 0h4M-9 0h-4M-6 -6l-3 -3M6 -6l3 -3M6 6l3 3M-6 6l-3 3" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></g>
+        <path id="moon" fill="currentColor" d="M3-11A12 12 0 1 0 11 6 11 11 0 0 1 3-11"/>
+        <g id="pine"><path d="M-1 0h3v-12h-3" fill="#743835"/><path fill="#133a45" d="M0-36l-8 15h4l-8 14h24L5-21h3z"/><path fill="#32715f" d="M0-36l-8 15h4l-8 14H0z"/></g>
+        <g id="rock"><ellipse cy="9" rx="41" ry="13" fill="#06314b" opacity=".52"/><path d="M-36 2Q-43-9-13-12L28-8 38 2 28 11 10 16-9 15-30 11Z" fill="#8d4a3c"/><path d="M-35 1l5 9 11 3-4-11m17 2 4 12 10-1 3-10" fill="#bf7654"/><ellipse cy="-3" rx="37" ry="11" fill="#ffc880"/><ellipse cy="-6" rx="33" ry="10" fill="#92bd6b"/><path d="M-20-4q9-8 22-6t25 4q-18 1-29 5z" fill="#4c9467"/></g>
+        <g id="cabin"><path d="M-12-7v-15l10-10h12l8 10v15" fill="#e6a153"/><path d="M-12-7v-16l8-9 9 10v15" fill="#fff2bd"/><path d="M-15-21l10-13h16l10 13H4l-9-10-7 10Z" fill="#df5739"/><path d="M-6-7v-10h5v10" fill="#493949"/><path d="M8-18h6v6H8z" fill="#fff8ab"/></g>
+        <g id="beacon">
+          <path fill="#ffedb2" opacity=".3" d="M-1-56l-94-15 1 28zm3 0 88-15v28z"/>
+          <path d="M-8-47h16l6 42h-28" fill="#fff5d4"/><path fill="#de5030" d="M-10-35h20l2 10h-24zm-3 21h26l1 10h-28z"/>
+          <path d="M-11-49h22v4h-22zm3-13h16v13h-16zM-3-4v-8h6v8" fill="#25364c"/>
+          <path d="M-10-62L0-69l10 7z" fill="#ec5437"/><path d="M-5-60h10v10h-10z" fill="#fffabc"/>
+        </g>
+      </defs>
+      <g id="routes"></g>
+      <g id="ports"></g>
+      <g id="boat"><g class="bob">
+        <path d="M-26-10h7v-19h30l8 19" fill="#fff5ca"/><path d="M-24-27h39v-5h-39z" fill="#ef5432"/>
+        <path fill="#213849" d="M-17-32v-13h8v13m-4 9h6v7h-6m9-7h6v7h-6m9-7h5v7H5"/>
+        <path fill="#de562e" d="M-19-46h12v5h-12zM-31-11h62L20 4h-42z"/>
+        <path fill="#ffe595" d="M-28-6h55l-2 3h-51"/>
+        <circle cx="-12" cy="-9" r="5" fill="#172f4b" stroke="#fff6da" stroke-width="2.5"/>
+        <path d="M7-32v-18" stroke="#213849" stroke-width="2.7"/><path d="M7-50l22 6-22 5" fill="#ff6034"/>
+        <path d="M-23-51q-9 0-9-6t-13-4" stroke="#fffbd9" opacity=".8" stroke-width="5" stroke-linecap="round" fill="none"/>
+      </g></g>
+    </svg>
+    <div id="targets"></div>
+  </div>
+  <section>
+    <div id="message" aria-live="polite"></div>
+    <div class="bar">
+      <button id="undo">Undo</button><button id="reset">Restart</button><button id="hint">Hint</button>
+      <button id="next" hidden>Next chart</button>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="heading">
+  <button id="close" aria-label="Close">×</button>
+  <h2 id="heading"></h2>
+  <div id="instructions">
+    <p>Tap a ringed island to sail there. Use every dashed route once and finish at the striped lighthouse. You can visit an island more than once.</p>
+    <p>Every trip flips day and night. You start by day. A blue moon means sail by night. Unmarked routes are always open.</p>
+    <p>One moon gate moves between charts. Can you spot which one? Progress lasts until you refresh or close the page.</p>
+    <p>Stranded? Undo a trip, restart, or ask for a hint. Use Tab and Enter to sail by keyboard. Press Z to undo.</p>
+  </div>
+  <div id="grid"></div>
+</dialog>
+<script type="module">// The islands and ferry lanes stay fixed. One of the two moon gates moves.
+const lanes = ['AF','EF','EJ','FG','GJ','GH','GK','HL','KL']
+export const charts = [['GJ','GH'], ['EJ','GH'], ['EJ','GK']].map(moons => ({
+  start:'F', end:'A',
+  routes:lanes.map(edge=>({a:edge[0], b:edge[1], gate:moons.includes(edge)?'m':'-'}))
+}))
+export function choices(chart, trail) {
+  const from = trail.at(-1)
+  const phase = trail.length % 2 ? 's' : 'm'
+  const result = []
+  for (const {a,b,gate} of chart.routes) {
+    if (a !== from && b !== from) continue
+    if (gate !== '-' && gate !== phase) continue
+    if (!trail.includes(a+b) && !trail.includes(b+a)) result.push(from === a ? b : a)
+  }
+  return result.sort()
+}
+
+export function solution(chart, trail) {
+  if (trail.length > chart.routes.length) return trail.endsWith(chart.end) ? trail : null
+  for (const next of choices(chart,trail)) {
+    const route = solution(chart,trail+next)
+    if (route) return route
+  }
+  return null
+}
+
+export function hint(chart,trail) {
+  for (let i = trail.length; i > 0; i--) {
+    const path = solution(chart,trail.slice(0,i))
+    if (path) return {back:trail.length-i,target:path[i]}
+  }
+}
+
+
+const el = id => document.getElementById(id)
+const modal = document.querySelector('dialog')
+const completed = new Set()
+let index, chart, trail, ports
+
+function positions(chart) {
+  const ids = [...new Set(chart.routes.flatMap(r=>[r.a,r.b]))].sort()
+  const cols = ids.map(id=>(id.charCodeAt()-65)%4)
+  const rows = ids.map(id=>Math.floor((id.charCodeAt()-65)/4))
+  const center = axis => (Math.min(...axis)+Math.max(...axis))/2
+  const gap = Math.max(...cols)-Math.min(...cols)===2 ? 187 : 149
+  return Object.fromEntries(ids.map((id,i)=>[id, {
+    x:300+(cols[i]-center(cols))*gap,
+    y:235+(rows[i]-center(rows))*148
+  }]))
+}
+
+function lane({a,b,gate}) {
+  const {x,y}=ports[a], to=ports[b]
+  const used = trail.includes(a+b)||trail.includes(b+a)
+  const open = gate==='-' || gate===(trail.length%2?'s':'m')
+  const color = gate==='s'?'#ffcc54':gate==='m'?'#a4d8ff':'#fff2ba'
+  const path = '<path d="M'+x+' '+y+' L'+to.x+' '+to.y+'"'
+  if(used) return path+' stroke="#7ea9ac" stroke-width="3" opacity=".55"/>'
+  const medal = gate==='-' ? '' : `<g transform="translate(${(x+to.x)/2} ${(y+to.y)/2})">
+    <circle r="19" fill="${open?color:'#163753'}" stroke="${color}" stroke-width="3"/>
+    <use href="#${gate==='s'?'sun':'moon'}" color="${open?'#092e44':color}"/></g>`
+  return path+' stroke="#072e46" stroke-width="10" opacity=".47"/>'+
+    path+` stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 12"/>`+medal
+}
+
+function island(id,available,mark) {
+  const {x,y}=ports[id]
+  const ring = available ? `<ellipse rx="47" ry="31" cy="-3" class="ring ${mark?'hinted':''}"/>`:''
+  const house = id===chart.end ? '<use href="#beacon"/>' :
+    id===trail.at(-1) ? '' :
+    id.charCodeAt()%2 ? '<use href="#pine" x="-16" y="-5"/><use href="#cabin" x="5"/>' :
+      '<use href="#pine" x="10" y="-6"/><use href="#pine" transform="translate(-10 -4) scale(1.25)"/>'
+  return `<g transform="translate(${x} ${y})">${ring}<use href="#rock"/>${house}</g>`
+}
+
+function render(tip) {
+  const here = trail.at(-1)
+  const possible = choices(chart,trail)
+  const left = chart.routes.length+1-trail.length
+  const won = left===0 && here===chart.end
+  if(won) completed.add(index)
+  document.querySelector('main').classList.toggle('night',trail.length%2===0)
+  el('chart').textContent='Chart '+(index+1)+' / '+charts.length
+  el('left').textContent=(trail.length%2?'Day':'Night')+' · '+left+(left===1?' route':' routes')+' left'
+  el('routes').innerHTML=chart.routes.map(lane).join('')
+  el('ports').innerHTML=Object.keys(ports).map(id=>island(id,possible.includes(id),tip?.back===0 && tip.target===id)).join('')
+  const {x,y}=ports[here]
+  el('boat').style.transform='translate('+x+'px,'+(y-6)+'px)'
+  for(const b of el('targets').children) b.disabled=!possible.includes(b.dataset.port)
+  let msg = trail.length%2 ? 'Day. Use an unmarked route.' : 'Night. Moon gates are open.'
+  if (trail.length===1) msg=[
+    'Use every route once. Moons open at night. Finish at the lighthouse.',
+    'One moon moved. Will the same first crossing still work?',
+    'One last shift. Which way around the loop?'
+  ][index]
+  if(!possible.length) msg='Stranded! Undo a trip or ask for a hint.'
+  if(tip) msg=tip.back?'Undo '+tip.back+(tip.back===1?' trip':' trips')+' to get back on course.':'Sail to the island with the gold ring.'
+  if(won) msg=completed.size===charts.length?'All '+charts.length+' charts complete. Welcome home!':'Safe in port! Every route sailed once.'
+  el('message').textContent=msg
+  el('undo').disabled=el('reset').disabled=trail.length===1
+  el('hint').hidden=won
+  el('next').hidden=!won
+  el('next').textContent=index===charts.length-1?'View charts':'Next chart'
+}
+
+function start(n) {
+  index=n
+  chart=charts[n]
+  ports=positions(chart)
+  trail=chart.start
+  el('targets').innerHTML=Object.entries(ports).map(([id,{x,y}])=>
+    `<button style="left:${x/6}%;top:${y/456*100}%" data-port="${id}" aria-label="Sail to ${id===chart.end?'lighthouse ':''}dock ${id}"></button>`).join('')
+  render()
+}
+function undo() {
+  if(trail.length>1) {
+    trail=trail.slice(0,-1)
+    render()
+  }
+}
+el('targets').onclick = e=>{
+  const id=e.target.dataset.port
+  if(!choices(chart,trail).includes(id)) return
+  trail+=id
+  render()
+  if(e.detail===0) (el('targets').querySelector(':enabled')||(!el('next').hidden?el('next'):el('undo'))).focus()
+}
+el('undo').onclick=undo
+document.addEventListener('keydown',e=>{
+  if(!modal.open && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase()==='z') undo()
+})
+el('reset').onclick=()=>{trail=chart.start;render()}
+el('hint').onclick=()=>render(hint(chart,trail))
+el('next').onclick=()=>index<charts.length-1 ? start(index+1) : showMenu(true)
+
+function showMenu(map){
+  el('heading').textContent=map?'Charts':'How to play'
+  el('instructions').hidden=map
+  el('grid').hidden=!map
+  if(map){
+    el('grid').innerHTML=charts.map((_,i)=>`<button data-index="${i}" aria-current="${i===index}" class="${completed.has(i)?'done':''}" aria-label="Chart ${i+1}${completed.has(i)?', completed':''}">${i+1}${completed.has(i)?' ✓':''}</button>`).join('')
+  }
+  modal.showModal()
+}
+el('grid').onclick=e=>{
+  if(e.target.dataset.index!==undefined){
+    modal.close()
+    start(Number(e.target.dataset.index))
+  }
+}
+el('charts').onclick=()=>showMenu(true)
+el('help').onclick=()=>showMenu(false)
+el('close').onclick=()=>modal.close()
+start(0)
+</script>
+</html>
