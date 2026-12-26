@@ -20,7 +20,9 @@ Earn one star for finishing, one for sailing without a hint and one for sailing 
 
 Choose **Share** on supported devices or **Copy result**. The message includes the date, stars, crossing count, streak and a link to the exact puzzle you solved. Your route stays secret. If copying is unavailable, select the text below the button.
 
-Open a friend's link a day late and you can still play their chart. Choose **Today's puzzle** to return to the current one. Only puzzles finished on their own UTC day count toward your streak.
+Missed a day? [Pick a crossing from the last seven days](https://lz020316.github.io/sundial-strait/#week). Each date shows how many crossings it takes. Tap **Last 7 days** below the daily puzzle to switch dates. Return to **Today's puzzle** in the same tab to resume your route. Only puzzles finished on their own UTC day count toward your streak. Check marks for late finishes last until you reload.
+
+Older links from friends still work, even after the puzzle leaves the seven-day list.
 
 ### Moon Shift
 
