@@ -28,6 +28,12 @@ Open a friend's link a day late and you can still play their chart. Choose **Tod
 
 Each chart has one solution. After finishing the daily puzzle, choose **Play 3 more** to open Moon Shift in another tab. Finish all three in one sitting. At the end you can vote in the public GitHub poll or replay any chart. This set keeps your daily streak separate and resets when you reload.
 
+### Twin Beacons
+
+[English](https://lz020316.github.io/sundial-strait/beacons/) · [Bahasa Indonesia](https://lz020316.github.io/sundial-strait/beacons/#id)
+
+Two lighthouses flash every four and six minutes. Guess when they will next light up together, watch the 24-second silent animation with captions, then try three new pairs. The puzzles reset when you reload the page.
+
 ### Puzzle feedback
 
 [What would you play after today's puzzle?](https://github.com/Lz020316/sundial-strait/issues/1) Pick a reaction or tell us what brought you back. Your GitHub username is public. You can skip the poll and keep playing.

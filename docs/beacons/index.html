@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Beacons · Sundial Strait</title>
+<meta name="description" content="When will both lights flash again? Watch a 24-second animation and solve three lighthouse puzzles in English or Indonesian.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#06192e;color:#fff7df;font:17px/1.45 system-ui,sans-serif}
+main{width:min(91vw,850px);margin:0 auto;padding:22px 0 38px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+a{color:#8feadf;text-underline-offset:4px}
+header a{font-weight:700;font-size:.86rem;text-decoration:none;letter-spacing:.02em}
+button,select{font:inherit;font-weight:680;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid #4f7b96;background:#113353;padding:7px 14px}
+select{font-size:.91rem;padding-inline:7px}
+:focus-visible{outline:3px solid #ffbe5f;outline-offset:4px}
+h1{font:600 clamp(2rem,6vw,3.4rem)/1.08 Georgia,serif;letter-spacing:-.025em;margin:18px 0 7px}
+p{margin:0}
+#lead{color:#c8deeb;font-size:clamp(1rem,2vw,1.16rem)}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#091436;margin:17px 0 10px}
+#transport:not([hidden]){display:flex;align-items:center;gap:14px}
+#seek{flex:1;min-width:0;height:40px;accent-color:#75e7d5}
+#time{color:#b2ccda;font-size:.87rem;font-variant-numeric:tabular-nums}
+#play{min-width:102px;background:#8feadf;color:#0c2542;border:0}
+#caption{font-weight:615;min-height:1.5em;line-height:1.33;margin:9px 0 13px}
+@media(max-width:590px){#caption{min-height:2.7em}#transport:not([hidden]){gap:6px}#time{font-size:.78rem}}
+aside,footer{font-size:.89rem;color:#a7c5d8}
+section{border-top:1px solid #33516a;padding:21px 0 24px;margin-top:22px}
+h2{font-size:1.02rem;color:#77e3cf;letter-spacing:.05em;margin:0 0 8px}
+#problem{font-size:1.2rem;font-weight:580;max-width:640px}
+#choices{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0 12px}
+button{min-width:88px}
+button:hover{border-color:#ffbd5d}
+button:disabled{opacity:.75;cursor:default}
+#next,button.good{background:#ffbe5f;border-color:#ffbe5f;color:#0c2542;opacity:1}
+#next{margin-top:12px}
+#result{color:#ffd99a}
+footer{border-top:1px solid #33516a;padding-top:16px}
+@media(max-width:530px){main{padding-top:12px}header a{font-size:.8rem}select{font-size:.82rem}#choices{gap:6px}#choices button{flex:1;padding-inline:5px;min-width:0;font-size:.97rem}video{border-radius:10px}#problem{font-size:1.07rem}}
+</style>
+<main>
+<header><a href="../">← Sundial Strait</a><select id="language" aria-label="Language / Bahasa"><option value="en">English</option><option value="id">Bahasa Indonesia</option></select></header>
+<h1 id="title">Twin Beacons</h1>
+<p id="lead">Two lights flash together. One repeats every 4 minutes, the other every 6. When is the next match?</p>
+<video controls playsinline preload="metadata" poster="beacons.png" src="beacons.mp4" aria-labelledby="title">
+<track kind="subtitles" src="en.vtt" srclang="en" label="English">
+<track kind="subtitles" src="id.vtt" srclang="id" label="Bahasa Indonesia">
+</video>
+<p id="caption" aria-live="off" hidden></p>
+<div id="transport" hidden>
+<button id="play" type="button"></button>
+<input type="range" min="0" max="24" value="0" step="0.1" id="seek">
+<span id="time">0:00 / 0:24</span>
+</div>
+<aside id="note"></aside>
+<section aria-labelledby="round">
+<h2 id="round"></h2>
+<p id="problem"></p>
+<div id="choices" role="group" aria-labelledby="problem"></div>
+<p id="result" role="status"></p>
+<button id="next" hidden></button>
+</section>
+<footer><span id="footer"></span><a id="again" href="../#daily"></a></footer>
+</main>
+<script>
+const el = id => document.getElementById(id)
+const film=document.querySelector('video')
+const rounds = [[3,5,[8,15,30]], [2,6,[6,8,12]], [6,8,[14,48,24]]]
+let index=0, guess
+function draw(){
+  const id=el('language').value==='id'
+  document.documentElement.lang=id?'id':'en'
+  document.title=(el('title').textContent=id?'Dua Mercusuar':'Twin Beacons')+' · Sundial Strait'
+  el('lead').textContent=id?'Dua lampu menyala bersamaan. Yang satu setiap 4 menit, yang lain setiap 6 menit. Kapan keduanya menyala bersama lagi?':'Two lights flash together. One repeats every 4 minutes, the other every 6. When is the next match?'
+  el('note').textContent=id?'24 detik · Animasi tanpa suara dengan teks. Satu detik pada jam mewakili satu menit.':'24 seconds · Silent animation with captions. Each second on the moving clock represents a minute.'
+  el('footer').textContent=id?'Tanpa akun. Muat ulang untuk mengulang.':'No account needed. Reload to start over.'
+  el('again').textContent=id?'Main teka-teki harian →':'Play the daily puzzle →'
+  const [a,b,options]=rounds[index]
+  el('round').textContent=(id?'Giliranmu':'Your turn')+' · '+(index+1)+' / '+rounds.length
+  el('problem').textContent=id?'Kedua lampu mulai bersamaan, lalu menyala tiap '+a+' dan '+b+' menit. Kapan pertama kali keduanya menyala bersama lagi?':'Both start together, then flash every '+a+' and '+b+' minutes. When do they first match again?'
+  let answer=b
+  while(answer%a) answer+=b
+  const solved=guess===answer
+  el('choices').replaceChildren(...options.map(n=>{
+    const btn=document.createElement('button')
+    btn.textContent=n+(id?' menit':' min')
+    btn.disabled=solved
+    if(solved && n===answer) btn.className='good'
+    btn.onclick=()=>{guess=n; draw(); (el('next').hidden?el('choices').children[options.indexOf(n)]:el('next')).focus({preventScroll:true})}
+    return btn
+  }))
+  const hint=guess%a===0 && guess%b===0
+    ? (id?'Keduanya menyala bersama, tetapi ada waktu yang lebih awal.':'Both flash then, but they also meet earlier.')
+    : (id?'Coba hitung kelipatan ':'Try counting in steps of ')+(guess%a? a:b)+'.'
+  el('result').textContent=guess===undefined?'':solved?(id?'Tepat! ':'Correct! ')+answer/a+' × '+a+' = '+answer/b+' × '+b+' = '+answer:hint
+  el('next').hidden=!solved
+  el('next').textContent=index===rounds.length-1?(id?'Main lagi':'Play again'):(id?'Lanjut':'Next puzzle')
+}
+function updateCaption(){
+  const track=Array.from(film.textTracks).find(t=>t.language===el('language').value)
+  const cues=Array.from(track.cues || [])
+  const cue=cues.find(c=>c.startTime<=film.currentTime && film.currentTime<c.endTime)
+  el('caption').textContent=cue?.text || (film.ended?cues.at(-1)?.text:'') || ''
+}
+function showStatus(){
+  const id=el('language').value==='id'
+  el('play').textContent=film.ended?(id?'Ulangi':'Replay'):film.paused?(id?'▶ Putar':'▶ Play'):(id?'Ⅱ Jeda':'Ⅱ Pause')
+  el('seek').value=film.currentTime
+  el('time').textContent='0:'+String(Math.floor(film.currentTime)).padStart(2,'0')+' / 0:24'
+  updateCaption()
+}
+function language(){
+  const code=el('language').value
+  for(const track of film.textTracks) track.mode=track.language===code?'hidden':'disabled'
+  el('seek').setAttribute('aria-label',code==='id'?'Waktu dalam detik':'Time in seconds')
+  showStatus()
+  draw()
+}
+function toggle(){
+  if(film.paused) film.play().catch(()=>{film.controls=true})
+  else film.pause()
+}
+el('play').onclick=film.onclick=toggle
+el('seek').oninput=()=>{film.currentTime=Number(el('seek').value)}
+for(const event of ['loadeddata','play','pause','timeupdate','ended','seeked']) film.addEventListener(event,showStatus)
+for(const t of film.textTracks) t.oncuechange=updateCaption
+for(const t of film.querySelectorAll('track')) t.onload=updateCaption
+el('next').onclick=()=>{index=(index+1)%rounds.length;guess=undefined;draw();el('choices').firstChild.focus({preventScroll:true})}
+el('language').onchange=language
+if(location.hash==='#id') el('language').value='id'
+language()
+el('transport').hidden=el('caption').hidden=film.controls=false
+</script>
+</html>
