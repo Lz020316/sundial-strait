@@ -46,11 +46,11 @@ Two lighthouses flash every four and six minutes. Guess when they will next ligh
 
 ### For publishers
 
-Try [Chart 4](https://lz020316.github.io/sundial-strait/#chart-4). Seven crossings, one solution. Now add one stop in [The Detour](https://lz020316.github.io/sundial-strait/#detour). Can you find both ways around the loop? The two links keep the same puzzles even if readers open a Friday newsletter on Monday.
+**One puzzle per issue.** [Chart 4](https://lz020316.github.io/sundial-strait/#chart-4) has seven crossings and one solution. [The Detour](https://lz020316.github.io/sundial-strait/#detour) adds one stop and a second way to finish. Each link stays fixed, so a Friday newsletter still makes sense on Monday.
 
-The live game runs in mobile and desktop browsers. The board uses JavaScript and SVG in a single HTML file, with no game engine, external asset downloads or backend. [Try today's challenge](https://lz020316.github.io/sundial-strait/#daily) or [preview three puzzles on paper](https://github.com/Lz020316/sundial-strait/releases/tag/paper-01).
+**A daily slot.** [Today's challenge](https://lz020316.github.io/sundial-strait/#daily) changes at 00:00 UTC. The game runs in a single HTML file on mobile and desktop. For a print edition, [preview three puzzles on paper](https://github.com/Lz020316/sundial-strait/releases/tag/paper-01).
 
-[Ask about a paid custom puzzle or non-exclusive licensing](https://github.com/Lz020316/sundial-strait/issues/new?title=Sundial%20Strait%20%7C%20Publishing%20enquiry&body=Where%20would%20the%20puzzle%20appear%2C%20and%20should%20it%20stay%20the%20same%20or%20change%20each%20day%3F%0A%0A). A sentence about where it would appear is enough. Enquiries are public, so leave out private details. Posting a request grants no publishing rights.
+**[Request a quote for a custom puzzle or non-exclusive licence](https://github.com/Lz020316/sundial-strait/issues/new?title=Sundial%20Strait%20%7C%20Publishing%20enquiry&body=Where%20would%20the%20puzzle%20appear%2C%20and%20should%20it%20stay%20the%20same%20or%20change%20each%20day%3F%0A%0A)**. Tell us the format and how often the puzzle should change. For example, “One fixed puzzle for our Friday newsletter, with a printable answer key.” GitHub enquiries are public. Leave out personal details and unpublished material. An enquiry grants no publishing rights.
 
 ### Browser game compatibility
 
