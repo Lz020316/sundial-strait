@@ -73,6 +73,36 @@ h2{font-size:2rem;color:#ffda8c;margin:.25rem 0 1.5rem}
 #grid{grid-template-columns:repeat(3,1fr)}#poll{display:inline-block;color:#aef2d6;font-weight:650;font-size:.9rem;padding:15px 4px 10px;text-underline-offset:3px}
 section:has(#poll:not([hidden])){padding-bottom:6px}
 section:has(#poll:not([hidden])) #message{min-height:1.4em}
+
+/* A phone-sized game portal can give the game just 342 by 192 pixels. */
+@media (max-width:520px) and (min-aspect-ratio:4/3) {
+  main {
+    --sky:36px;
+    height:100svh;
+    grid-template-columns:min(50%,100% - 144px) minmax(0,1fr);
+    grid-template-rows:var(--sky) minmax(0,1fr) auto;
+  }
+  header {padding-bottom:3px}
+  h1 {font-size:clamp(1rem,5.8vw,1.45rem)}
+  #charts,#help {font-size:.78rem;min-height:28px}
+  #help {width:28px;font-size:1.1rem}
+  #board {grid-row:2;width:min(100%,(100svh - var(--sky) - 31px)*1.315)}
+  #targets button {min-height:24px;min-width:24px}
+  #voyage {grid-area:3/1;font-size:.75rem;line-height:1.15;margin:0 0 3px}
+  section {grid-area:2/2/4/3;align-self:stretch;align-content:safe center;overflow:auto;padding:4px 3px 6px}
+  #message {font-size:.75rem;line-height:1.15;min-height:0}
+  .bar,#logbook {gap:6px 3px;margin-top:5px}
+  .bar button,#logbook button {font-size:.75rem;min-height:28px;min-width:0;padding:0 4px;border-radius:9px}
+  #next {order:-1}
+  #streak {font-size:.7rem}
+  #result {width:100%}
+  dialog {padding:12px}
+  #grid {gap:8px}
+}
+@media (max-height:170px) and (max-width:520px) and (min-aspect-ratio:4/3) {
+  #message {line-height:1.1}
+  .bar button,#logbook button {min-height:24px}
+}
 </style>
 <main>
   <header>
