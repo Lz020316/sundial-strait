@@ -28,7 +28,9 @@ Older links from friends still work, even after the puzzle leaves the seven-day 
 
 [Play three new charts](https://lz020316.github.io/sundial-strait/moon.html). Same islands, same lighthouse. One moon gate moves between charts. Does your first crossing still work?
 
-Each chart has one solution. After finishing the daily puzzle, choose **Play 3 more** to open Moon Shift in another tab. Finish all three in one sitting. At the end you can vote in the public GitHub poll or replay any chart. This set keeps your daily streak separate and resets when you reload.
+Each chart has one solution. After finishing the daily puzzle, choose **Play 3 more**. On the [original site](https://lz020316.github.io/sundial-strait/#daily), Moon Shift opens in another tab. Finish all three in one sitting to see the public GitHub poll. Reloading resets the three charts.
+
+Playing inside another website? Moon Shift opens in the same frame. **Back to the daily puzzle** restarts today's route. Your completed day still counts if the browser saved it. Print, poll and publisher links are available on the original site.
 
 ### Twin Beacons
 

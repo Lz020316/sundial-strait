@@ -233,7 +233,7 @@ function render(tip) {
   el('undo').disabled=el('reset').disabled=trail.length===1
   el('hint').hidden=won
   el('next').hidden=!won
-  el('poll').hidden=!won || completed.size!==charts.length
+  if (self===top) el('poll').hidden=!won || completed.size!==charts.length
   el('next').textContent=index===charts.length-1?'View charts':'Next chart'
 }
 
@@ -285,6 +285,13 @@ el('grid').onclick=e=>{
 el('charts').onclick=()=>showMenu(true)
 el('help').onclick=()=>showMenu(false)
 el('close').onclick=()=>modal.close()
+if (self!==top) {
+  const back=el('poll')
+  back.removeAttribute('target')
+  back.href='./#daily'
+  back.textContent='Back to the daily puzzle'
+  back.hidden=false
+}
 start(0)
 </script>
 </html>
