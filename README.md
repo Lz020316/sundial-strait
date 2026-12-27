@@ -54,6 +54,8 @@ Two lighthouses flash every four and six minutes. Guess when they will next ligh
 
 **A daily slot.** [Today's challenge](https://lz020316.github.io/sundial-strait/#daily) changes at 00:00 UTC. The game runs in a single HTML file on mobile and desktop. For a print edition, [preview three puzzles on paper](https://github.com/Lz020316/sundial-strait/releases/tag/paper-01).
 
+**If your CMS drops everything after `#`,** use [the daily link with a query parameter](https://lz020316.github.io/sundial-strait/?puzzle=daily). For a weekly issue that needs to stay the same, keep the numbered chart link above.
+
 **[Request a quote for a custom puzzle or non-exclusive licence](https://github.com/Lz020316/sundial-strait/issues/new?title=Sundial%20Strait%20%7C%20Publishing%20enquiry&body=Where%20would%20the%20puzzle%20appear%2C%20and%20should%20it%20stay%20the%20same%20or%20change%20each%20day%3F%0A%0A)**. Tell us the format and how often the puzzle should change. For example, “One fixed puzzle for our Friday newsletter, with a printable answer key.” GitHub enquiries are public. Leave out personal details and unpublished material. An enquiry grants no publishing rights.
 
 ### Browser game compatibility
