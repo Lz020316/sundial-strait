@@ -23,8 +23,68 @@
     </table>
   </td></tr>
 </table>
+<style>
+  .chart-map { position: relative; }
+  .chart-map button {
+    position: absolute;
+    transform: translate(-50%,-40%);
+    width: 16%;
+    height: 22%;
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 48%;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .chart-map button:is(:hover,:focus-visible,[aria-pressed=true]) {
+    outline: 3px solid #ffcd65;
+    background: #ffcd6526;
+  }
+  #crossing {
+    display: block;
+    background: #c6ffed;
+    color: #0a3048;
+    padding: 12px 5%;
+    font: bold 16px/1.4 Arial,sans-serif;
+  }
+</style>
+<script>
+  const map = document.querySelector('img')
+  const sea = document.createElement('div')
+  sea.className = 'chart-map'
+  map.replaceWith(sea)
+  sea.append(map)
+
+  const feedback = document.createElement('output')
+  feedback.id = 'crossing'
+  feedback.textContent = 'Use every route once. Tap a ringed island to try your next crossing.'
+  sea.after(feedback)
+
+  const reasons = {
+    F: 'G → F. You’ll reach J at night, when the sun route back to G is closed. Try again.',
+    H: 'G → H. Four routes left, but the lighthouse has no exit. Try another island.',
+    J: 'G → J. Yes! Take the sun route now and you can return to G via I and F.'
+  }
+  for (const [dock, [left, top]] of Object.entries({"F": ["37.5833%", "51.5351%"], "H": ["87.25%", "51.5351%"], "J": ["37.5833%", "83.9912%"]})) {
+    const button = document.createElement('button')
+    button.style.left = left
+    button.style.top = top
+    button.setAttribute('aria-label', 'Sail to ' + dock)
+    button.setAttribute('aria-pressed', 'false')
+    button.onclick = () => {
+      for (const choice of sea.querySelectorAll('button')) {
+        choice.setAttribute('aria-pressed', String(choice === button))
+      }
+      feedback.textContent = reasons[dock]
+    }
+    sea.append(button)
+  }
+</script>
 
 <section aria-label="Answer and publication enquiries" style="max-width:552px;margin:16px auto 36px;color:#102f40;font:16px/1.5 Arial,sans-serif">
+  <p style="padding:0 5%">New to the game? <a style="color:#005753" href="https://lz020316.github.io/sundial-strait/#chart-1">Learn the ropes on chart 1</a></p>
   <details style="padding:16px 5%;background:#fffaf0;border:1px solid #c8d9d6;border-radius:12px">
     <summary style="cursor:pointer;font-weight:bold">Check the answer</summary>
     <p><strong>Sail to J.</strong> H ends the trip too soon. Take F and you reach J at night, when the sun gate back to G is shut.</p>
