@@ -8,7 +8,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#06192e;color:#fff7df;font:17px/1.45 system-ui,sans-serif}
 main{width:min(91vw,850px);margin:0 auto;padding:22px 0 38px}
-header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 a{color:#8feadf;text-underline-offset:4px}
 header a{font-weight:700;font-size:.86rem;text-decoration:none;letter-spacing:.02em}
 button,select{font:inherit;font-weight:680;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid #4f7b96;background:#113353;padding:7px 14px}
@@ -37,9 +37,38 @@ button:disabled{opacity:.75;cursor:default}
 #result{color:#ffd99a}
 footer{border-top:1px solid #33516a;padding-top:16px}
 @media(max-width:530px){main{padding-top:12px}header a{font-size:.8rem}select{font-size:.82rem}#choices{gap:6px}#choices button{flex:1;padding-inline:5px;min-width:0;font-size:.97rem}video{border-radius:10px}#problem{font-size:1.07rem}}
+/* In a portal the lower right corner belongs to its fullscreen button. */
+.framed main{height:100dvh;display:flex;flex-direction:column;padding:8px 0 12px;gap:8px}
+.framed header{gap:4px}
+#mode{background:#ffbe5f;border-color:#ffbe5f;color:#0c2542;padding-inline:8px}
+.framed #example:not([hidden]){flex:1;display:flex;flex-direction:column;gap:6px}
+.framed video{margin:0;min-height:130px;flex:1 0 0;object-fit:contain}
+.framed #caption{margin:0;min-height:2.7em}
+.framed #transport,.framed #note,.framed footer{margin-right:56px}
+.framed section{margin:0;padding:12px 0 0}
+.framed footer{margin-top:auto;padding:6px 0 12px;gap:6px 16px}
+.framed #footer,.framed header a{display:none}
+@media(max-height:620px){
+  .framed h1,.framed #note{display:none}
+  .framed #lead,.framed #caption{font-size:.94rem;line-height:1.3}
+  .framed #problem{font-size:1.04rem}
+  .framed #choices{margin:9px 0}
+  .framed section{padding-top:7px}
+}
+@media(max-width:355px){
+  .framed #mode{font-size:.9rem}
+  .framed #time{display:none}
+}
+@media(max-height:380px){
+  .framed main{gap:4px;padding-top:5px}
+  .framed video{min-height:108px}
+  .framed #problem,.framed #result{font-size:.95rem;line-height:1.25}
+  .framed #next{margin-top:6px}
+}
 </style>
 <main>
-<header><a href="../">← Sundial Strait</a><select id="language" aria-label="Language / Bahasa"><option value="en">English</option><option value="id">Bahasa Indonesia</option></select></header>
+<header><a href="../">← Sundial Strait</a><button id="mode" hidden></button><select id="language" aria-label="Language / Bahasa"><option value="en">English</option><option value="id">Bahasa Indonesia</option></select></header>
+<div id="example">
 <h1 id="title">Twin Beacons</h1>
 <p id="lead">Two lights flash together. One repeats every 4 minutes, the other every 6. When is the next match?</p>
 <video controls playsinline preload="metadata" poster="beacons.png" src="beacons.mp4" aria-labelledby="title">
@@ -53,7 +82,8 @@ footer{border-top:1px solid #33516a;padding-top:16px}
 <span id="time">0:00 / 0:24</span>
 </div>
 <aside id="note"></aside>
-<section aria-labelledby="round">
+</div>
+<section id="quiz" aria-labelledby="round">
 <h2 id="round"></h2>
 <p id="problem"></p>
 <div id="choices" role="group" aria-labelledby="problem"></div>
@@ -65,13 +95,34 @@ footer{border-top:1px solid #33516a;padding-top:16px}
 <script>
 const el = id => document.getElementById(id)
 const film=document.querySelector('video')
+const framed=window.self!==window.top
+function showQuiz(quiz){
+  el('example').hidden=quiz
+  el('quiz').hidden=!quiz
+  document.querySelector('footer').hidden=!quiz
+  const id=el('language').value==='id'
+  el('mode').textContent=quiz?(id?'← Contoh':'← Example'):(id?'Coba kuis →':'Try quiz →')
+}
+if(framed){
+  document.body.classList.add('framed')
+  el('again').target='_blank'
+  el('again').rel='noopener noreferrer'
+  el('mode').hidden=false
+  el('mode').onclick=()=>{
+    film.pause()
+    showQuiz(el('quiz').hidden)
+  }
+  showQuiz(false)
+}
 const rounds = [[3,5,[8,15,30]], [2,6,[6,8,12]], [6,8,[14,48,24]]]
 let index=0, guess
 function draw(){
   const id=el('language').value==='id'
   document.documentElement.lang=id?'id':'en'
   document.title=(el('title').textContent=id?'Dua Mercusuar':'Twin Beacons')+' · Sundial Strait'
-  el('lead').textContent=id?'Dua lampu menyala bersamaan. Yang satu setiap 4 menit, yang lain setiap 6 menit. Kapan keduanya menyala bersama lagi?':'Two lights flash together. One repeats every 4 minutes, the other every 6. When is the next match?'
+  el('lead').textContent=framed
+    ? (id?'Lampu berkedip tiap 4 dan 6 menit. Kapan keduanya menyala bersama lagi?':'Lights flash every 4 and 6 minutes. When do they next flash together?')
+    : (id?'Dua lampu menyala bersamaan. Yang satu setiap 4 menit, yang lain setiap 6 menit. Kapan keduanya menyala bersama lagi?':'Two lights flash together. One repeats every 4 minutes, the other every 6. When is the next match?')
   el('note').textContent=id?'24 detik · Animasi tanpa suara dengan teks. Satu detik pada jam mewakili satu menit.':'24 seconds · Silent animation with captions. Each second on the moving clock represents a minute.'
   el('footer').textContent=id?'Tanpa akun. Muat ulang untuk mengulang.':'No account needed. Reload to start over.'
   el('again').textContent=id?'Main teka-teki harian →':'Play the daily puzzle →'
@@ -111,6 +162,7 @@ function showStatus(){
 }
 function language(){
   const code=el('language').value
+  if(framed) showQuiz(!el('quiz').hidden)
   for(const track of film.textTracks) track.mode=track.language===code?'hidden':'disabled'
   el('seek').setAttribute('aria-label',code==='id'?'Waktu dalam detik':'Time in seconds')
   showStatus()
