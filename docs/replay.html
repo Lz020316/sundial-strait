@@ -60,11 +60,36 @@ footer{border-top:1px solid #578298;padding-top:15px;margin-top:20px}
  button,select{padding:9px 12px}
  .row,nav,header{gap:8px}
 }
+#pair{background:var(--mint);margin:6px 0 10px}
+#duet{max-height:94svh;width:min(94vw,426px);max-width:100%;background:#0b3347;border:1px solid #709fa8;border-radius:19px;padding:16px;color:#fff7db;overscroll-behavior:contain}
+#duet::backdrop{background:#001b2ce0}
+#seat{font-size:1.04rem;flex:1;min-width:0}
+#leave{padding:7px 11px}
+@media(max-width:360px){#duet{padding:10px}#seat{font-size:.96rem}}
+#goal,#hint{font-size:.94rem;line-height:1.35;margin:9px 0}
+#helm{border-radius:15px;padding:10px 13px;background:#e4f6ef;color:var(--ink)}
+#helm svg{display:block;height:auto;max-height:42svh;margin:0 auto 6px;touch-action:manipulation}
+#helm .tale{min-height:1.45em;margin:4px 0 0}
+#helm [role=button]{cursor:pointer}
+#helm [role=button]:focus-visible{outline:none;stroke:#b33718;stroke-width:4}
+#clock{color:#005b53}
+#curtain{text-align:center;padding:26px 0 18px}
+#curtain h3{font:italic bold 2rem Georgia,serif;margin:0 0 12px;color:var(--gold)}
+#curtain p{max-width:29ch;margin:0 auto 22px}
+#report{width:100%;box-sizing:border-box;color:#fff;border:1px solid #87b9cd;margin-top:12px;font:inherit;font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere;background:#10425a;padding:10px;border-radius:9px;user-select:text}
+#review nav{gap:10px}
+@media(max-height:500px) and (min-width:600px){
+ #duet{width:min(96vw,740px)}
+ #voyage{display:grid;align-items:center;grid-template-columns:1.24fr 1fr;gap:8px 16px}
+ #helm{grid-column:1;grid-row:1 / 4}
+ #helm svg{max-height:53svh}
+}
 </style>
 <main>
 <header><a href="./">← Sundial Strait</a><a href="https://github.com/Lz020316/sundial-strait/releases/tag/paper-01" target="_blank" rel="noreferrer">Print the maps ↗</a></header>
 <h1>Where did our routes split?</h1>
-<p id="intro">Solve the same paper map separately, then enter both routes.</p>
+<button id="pair" aria-haspopup="dialog">Play on one phone</button>
+<p id="intro">Or solve the same map on paper and enter both routes.</p>
 <div class="row pick">
   <select id="map" aria-label="Paper map"></select>
   <button class="secondary" id="example" aria-label="Try an example">Example</button>
@@ -83,11 +108,31 @@ footer{border-top:1px solid #578298;padding-top:15px;margin-top:20px}
  <label id="step" for="track"></label>
  <input id="track" type="range" min="0" value="0" step="1">
  <div id="control"><button class="secondary" id="prev" aria-label="Previous crossing">←</button><button id="play">Play</button><button class="secondary" id="next" aria-label="Next crossing">→</button></div>
- <nav><a id="feedback" target="_blank" rel="noreferrer">Share playtest notes ↗</a></nav>
+ <nav><button class="secondary" id="showNotes" aria-expanded="false" aria-controls="report">Select notes to copy</button><a id="feedback" target="_blank" rel="noreferrer">Share playtest notes ↗</a></nav>
+ <textarea id="report" hidden readonly rows="8" aria-label="Select your notes to copy"></textarea>
 </section>
-<p id="privacy">No automatic upload. Refresh to clear. Sharing opens a public GitHub draft for review.</p>
+<p id="privacy">Routes stay on this device. Clear both to erase. GitHub opens a public draft for review.</p>
 <footer><a href="playtest.html">Solo playtest</a><a href="./#daily">Daily puzzle</a></footer>
 </main>
+<dialog id="duet" aria-labelledby="seat">
+ <div class="row"><h2 id="seat" tabindex="-1"></h2><button id="leave" class="secondary">Exit</button></div>
+ <div id="voyage">
+  <p id="goal"></p>
+  <section id="helm">
+   <svg viewBox="0 0 256 185" role="group" aria-label="Select a ringed dock"></svg>
+   <div class="row"><strong id="clock"></strong><span id="count"></span></div>
+   <p class="tale" role="status"></p>
+  </section>
+  <p id="hint">Tap a ringed dock. Use every line once. Sun gates open by day, moon gates at night.</p>
+  <nav><button id="backOne" class="secondary">Undo</button><button id="lock">Finish turn</button></nav>
+ </div>
+ <section id="curtain" hidden>
+  <h3>Pass the phone</h3>
+  <p>Player A’s route is hidden. Player B, try the same map on your own.</p>
+  <button id="ready">Start Player B</button>
+ </section>
+</dialog>
+
 <script>
 const maps = [{"name": "Gull Cove", "start": "A", "end": "L", "routes": [{"a": "A", "b": "B", "gate": "-"}, {"a": "B", "b": "E", "gate": "s"}, {"a": "B", "b": "F", "gate": "-"}, {"a": "B", "b": "G", "gate": "m"}, {"a": "E", "b": "I", "gate": "-"}, {"a": "F", "b": "I", "gate": "-"}, {"a": "G", "b": "L", "gate": "-"}]}, {"name": "The Narrows", "start": "A", "end": "H", "routes": [{"a": "A", "b": "E", "gate": "-"}, {"a": "B", "b": "E", "gate": "-"}, {"a": "B", "b": "G", "gate": "s"}, {"a": "F", "b": "I", "gate": "s"}, {"a": "F", "b": "K", "gate": "-"}, {"a": "G", "b": "K", "gate": "-"}, {"a": "H", "b": "L", "gate": "-"}, {"a": "I", "b": "J", "gate": "m"}, {"a": "J", "b": "K", "gate": "-"}, {"a": "K", "b": "L", "gate": "-"}]}, {"name": "Lantern Sound", "start": "E", "end": "L", "routes": [{"a": "A", "b": "B", "gate": "-"}, {"a": "A", "b": "F", "gate": "m"}, {"a": "B", "b": "C", "gate": "-"}, {"a": "C", "b": "D", "gate": "-"}, {"a": "C", "b": "F", "gate": "-"}, {"a": "C", "b": "G", "gate": "s"}, {"a": "D", "b": "H", "gate": "-"}, {"a": "E", "b": "F", "gate": "-"}, {"a": "F", "b": "I", "gate": "m"}, {"a": "G", "b": "H", "gate": "-"}, {"a": "I", "b": "J", "gate": "-"}, {"a": "J", "b": "K", "gate": "m"}, {"a": "K", "b": "L", "gate": "-"}]}]
 const el = id => document.getElementById(id)
@@ -189,6 +234,8 @@ function display(step) {
 function edit() {
   pause()
   el('review').hidden=true
+  el('report').hidden=true
+  el('report').value=''
   el('edit').hidden=true
   el('compare').hidden=false
   el('intro').hidden=el('guide').hidden=false
@@ -206,7 +253,7 @@ function reset() {
   }
 }
 
-function compare() {
+function compare(shared=false) {
   const paths=cards.map(card=>card.querySelector('input').value.toUpperCase().replace(/[\s,→-]/g,''))
   for (const [i,path] of paths.entries()) {
     const invalid = path[0]!==chart.start ? 'Start at '+chart.start+'.' :
@@ -238,9 +285,12 @@ function compare() {
   el('intro').hidden=el('guide').hidden=true
   el('review').hidden=false
   el('edit').hidden=false
-  const notes=['Paper replay · '+chart.name, ...runs.map((r,i)=>'AB'[i]+': '+r.route+' ('+r.ending+')'),
-    message,'','Did two people play the paper map?','What did the replay help you notice?','What was confusing?']
-  el('feedback').hidden=sample
+  const notes=[(shared?'Shared device':'Paper replay')+' · '+chart.name, ...runs.map((r,i)=>'AB'[i]+': '+r.route+' ('+r.ending+')'),
+    message,'','How many people actually played?','How many had played the solo web game before?','What did the replay help you notice?','What was confusing?']
+  el('feedback').hidden=el('showNotes').hidden=sample
+  el('report').value=sample?'':notes.join('\n')
+  el('report').hidden=true
+  el('showNotes').setAttribute('aria-expanded','false')
   if (sample) el('feedback').removeAttribute('href')
   else el('feedback').href='https://github.com/Lz020316/sundial-strait/issues/new?title=Paper%20pair%20playtest&body='+encodeURIComponent(notes.join('\n'))
   track.max=last
@@ -253,7 +303,7 @@ function compare() {
 for(const [i,c] of maps.entries()) el('map').add(new Option('0'+(i+1)+' · '+c.name,i))
 el('map').onchange=reset
 el('reset').onclick=reset
-el('compare').onclick=compare
+el('compare').onclick=()=>compare()
 el('example').onclick=()=>{
   el('map').selectedIndex=1
   reset()
@@ -262,6 +312,98 @@ el('example').onclick=()=>{
   compare()
 }
 el('edit').onclick=()=>{edit();el('a').focus()}
+// A pair plays the same chart on one device. Only compare after both turns end.
+const duet = el('duet')
+const helm = el('helm')
+let logA = '', voyage = ''
+
+function updateTurn() {
+  const run = trace(voyage)
+  const tick = voyage.length - 1
+  const current = run.steps.at(-1)
+  const sailed = new Set(run.steps.slice(1).map(step => step.edge))
+  // Keep a closed gate tappable: the attempted move explains a wrong turn in replay.
+  const finished = run.ending==='Solved' || current.failed
+  const targets = finished ? [] : chart.routes
+    .filter(edge => !sailed.has(edge) && [edge.a, edge.b].includes(current.dock))
+    .map(edge => edge.a===current.dock ? edge.b : edge.a)
+  draw(helm, run, tick)
+  for (const dock of targets) {
+    const [x,y] = position(dock)
+    const ring = document.createElementNS('http://www.w3.org/2000/svg','circle')
+    for (const [key,value] of Object.entries({cx:x,cy:y,r:21,fill:'transparent',stroke:'#007465',
+         'stroke-width':4,tabindex:0,role:'button','aria-label':'Sail to '+dock})) ring.setAttribute(key,value)
+    const travel = () => {
+      voyage += dock
+      updateTurn()
+      el('seat').focus({preventScroll:true})
+    }
+    ring.onclick = travel
+    ring.onkeydown = event => {
+      if (event.key==='Enter' || event.key===' ') {
+        event.preventDefault()
+        travel()
+      }
+    }
+    helm.querySelector('svg').append(ring)
+  }
+  el('clock').textContent = !targets.length ? run.ending : phase(tick+1)+' · From '+current.dock
+  el('count').textContent = (tick - Number(!!current.failed))+' / '+chart.routes.length+' sailed'
+  el('backOne').disabled = !tick
+  el('lock').disabled = !tick
+  el('lock').textContent = logA ? 'Compare routes' : 'Pass to B'
+}
+
+function startTurn() {
+  voyage = chart.start
+  el('curtain').hidden=true
+  el('voyage').hidden=false
+  el('seat').textContent='Player '+(logA?'B':'A')+' · '+chart.name
+  el('goal').textContent='Start at '+chart.start+'. Sail all '+chart.routes.length+' routes once and finish at the double ring ('+chart.end+').'
+  updateTurn()
+  el('seat').focus()
+}
+
+el('pair').onclick=()=>{
+  logA=''
+  pause()
+  duet.showModal()
+  startTurn()
+}
+el('leave').onclick=()=>duet.close()
+duet.onclose=()=>{
+  logA=voyage=''
+  helm.querySelector('svg').replaceChildren()
+  helm.querySelector('.tale').textContent=''
+}
+el('backOne').onclick=()=>{
+  voyage=voyage.slice(0,-1)
+  updateTurn()
+}
+el('lock').onclick=()=>{
+  if (!logA) {
+    logA=voyage
+    el('voyage').hidden=true
+    el('curtain').hidden=false
+    el('seat').textContent='Player B'
+    el('ready').focus()
+    return
+  }
+  duet.close()
+  edit()
+  el('a').value=logA
+  el('b').value=voyage
+  compare(true)
+  el('finding').scrollIntoView({block:'center'})
+}
+el('ready').onclick=startTurn
+el('showNotes').onclick=()=>{
+  const notes=el('report')
+  notes.hidden=!notes.hidden
+  el('showNotes').setAttribute('aria-expanded',String(!notes.hidden))
+  if (!notes.hidden) {notes.focus();notes.select()}
+}
+
 function seek(n){pause();display(n)}
 track.oninput=()=>seek(+track.value)
 el('prev').onclick=()=>seek(+track.value-1)
@@ -274,6 +416,7 @@ play.onclick=()=>{
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 reset()
+if (location.hash==='#pair') el('pair').click()
 
 </script>
 </html>
