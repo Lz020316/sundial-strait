@@ -40,6 +40,8 @@ Two lighthouses flash every four and six minutes. Guess when they will next ligh
 
 ### Puzzle feedback
 
+**[Two-player paper test](https://lz020316.github.io/sundial-strait/replay.html)** · Pick one of the [three printable maps](https://github.com/Lz020316/sundial-strait/releases/tag/paper-01) and solve it separately on two sheets. Write down the last move you tried, even if it failed. Enter both routes on one phone and replay them together. Did you spot the turn where you took different paths? Two players can leave one shared report after comparing their routes. No names needed. A GitHub post is public and shows the account you post from.
+
 [Try three charts and review your play notes](https://lz020316.github.io/sundial-strait/playtest.html). Stop at any point. Only this session’s visible game time, distinct puzzles solved and hint presses appear in the summary. You can say whether you’ve played before. Copy the notes for someone you know or open a public GitHub draft and add your own feedback. Nothing is sent automatically.
 
 [What would you play after today's puzzle?](https://github.com/Lz020316/sundial-strait/issues/1) Pick a reaction or tell us what brought you back. Your GitHub username is public. You can skip the poll and keep playing.

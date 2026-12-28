@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare two routes · Sundial Strait</title>
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}
+:root{background:#062b40;color:#fff7db;font:16px/1.4 system-ui,sans-serif;--gold:#ffcf75;--mint:#99efd4;--ink:#0b3347}
+body{margin:0;background:linear-gradient(#0e425b,#062b40 490px);min-height:100svh}
+main{width:min(100%,768px);padding:18px 20px 36px;margin:auto}
+header,nav,.row,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{font-size:.93rem}
+a{color:var(--mint);text-underline-offset:4px}
+h1{font:italic 700 clamp(1.74rem,5vw,3rem)/1.12 Georgia,serif;margin:22px 0 6px}
+p{margin:0 0 12px}
+select,input,button{font:inherit;color:inherit;min-width:0;border:0;border-radius:11px}
+select,button{cursor:pointer;font-weight:700;min-height:44px;padding:9px 16px}
+button{background:var(--gold);color:var(--ink)}
+button:disabled{opacity:.44;cursor:default}
+.secondary,select{background:#10425a;color:#fff7db;border:1px solid #76a6b6}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pick{margin:20px 0 10px}
+#legend{font-size:.94rem;color:#d3e6e4}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:13px 0}
+article{min-width:0;background:#e4f6ef;border-radius:16px;color:var(--ink);padding:15px;border-top:5px solid var(--mint)}
+article+article{background:#fff2d8;border-color:var(--gold)}
+h2{font-size:1.04rem;margin:0}
+svg{width:100%;max-height:30svh;min-height:128px;display:block;overflow:visible;margin:8px auto}
+svg text{fill:var(--ink);font:700 15px system-ui;text-anchor:middle}
+svg .trail{stroke:#007465}
+svg .attempt{stroke:#b63d23;stroke-dasharray:5 4}
+svg .sun{fill:#ab3c19;font-size:22px}
+svg .moon{font-size:21px}
+input[type=text]{width:100%;padding:11px 10px;font:700 1.06rem/1.25 ui-monospace,monospace;border:1px solid #648b93;background:white;color:var(--ink);text-transform:uppercase;letter-spacing:.07em}
+input[type=text]:focus-visible{outline-color:#067764}
+.tale{font-size:.95rem;font-weight:600;margin:8px 0 0;min-height:2.8em}
+.bad{color:#982f1f}
+#finding{font-size:1.04rem;font-weight:650;margin:13px 0 9px}
+#step{display:block;color:var(--gold);font-weight:700}
+#track{width:100%;accent-color:var(--mint);cursor:pointer;height:32px;margin:0}
+#control{display:flex;gap:8px;align-items:center;justify-content:center;margin:1px 0 14px}
+#control button{min-width:50px}
+#play{min-width:114px!important}
+#privacy,footer{margin-top:12px;font-size:.9rem;color:#cee3e7}
+footer{border-top:1px solid #578298;padding-top:15px;margin-top:20px}
+[hidden]{display:none!important}
+@media(max-width:540px){
+ main{padding:12px 12px 26px}
+ h1{margin-top:16px}
+ .pair{gap:8px}
+ article{padding:9px 7px}
+ svg{min-height:103px;margin:4px auto}
+ .tale{font-size:.88rem;min-height:2.9em}
+ .pick{margin-top:10px;gap:6px}
+ #map,#example{font-size:.88rem;padding:7px 6px}
+ #map{flex:1}
+ #legend{font-size:.88rem}
+ input[type=text]{font-size:1rem;letter-spacing:0;padding:11px 4px}
+ button,select{padding:9px 12px}
+ .row,nav,header{gap:8px}
+}
+</style>
+<main>
+<header><a href="./">← Sundial Strait</a><a href="https://github.com/Lz020316/sundial-strait/releases/tag/paper-01" target="_blank" rel="noreferrer">Print the maps ↗</a></header>
+<h1>Where did our routes split?</h1>
+<p id="intro">Solve the same paper map separately, then enter both routes.</p>
+<div class="row pick">
+  <select id="map" aria-label="Paper map"></select>
+  <button class="secondary" id="example" aria-label="Try an example">Example</button>
+</div>
+<p id="legend"></p>
+<p id="guide">Type the letters in order. Include your last attempt, even at a closed gate.</p>
+<div class="pair">
+  <article><h2><label for="a">Player A</label></h2><svg viewBox="0 0 256 185" aria-hidden="true"></svg>
+    <input type="text" id="a" aria-describedby="guide" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="48"><p class="tale"></p></article>
+  <article><h2><label for="b">Player B</label></h2><svg viewBox="0 0 256 185" aria-hidden="true"></svg>
+    <input type="text" id="b" aria-describedby="guide" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="48"><p class="tale"></p></article>
+</div>
+<nav><button id="compare">Compare routes</button><button class="secondary" id="edit" hidden>Edit routes</button><button class="secondary" id="reset">Clear both</button></nav>
+<section id="review" hidden>
+ <p id="finding" role="status"></p>
+ <label id="step" for="track"></label>
+ <input id="track" type="range" min="0" value="0" step="1">
+ <div id="control"><button class="secondary" id="prev" aria-label="Previous crossing">←</button><button id="play">Play</button><button class="secondary" id="next" aria-label="Next crossing">→</button></div>
+ <nav><a id="feedback" target="_blank" rel="noreferrer">Share playtest notes ↗</a></nav>
+</section>
+<p id="privacy">No automatic upload. Refresh to clear. Sharing opens a public GitHub draft for review.</p>
+<footer><a href="playtest.html">Solo playtest</a><a href="./#daily">Daily puzzle</a></footer>
+</main>
+<script>
+const maps = [{"name": "Gull Cove", "start": "A", "end": "L", "routes": [{"a": "A", "b": "B", "gate": "-"}, {"a": "B", "b": "E", "gate": "s"}, {"a": "B", "b": "F", "gate": "-"}, {"a": "B", "b": "G", "gate": "m"}, {"a": "E", "b": "I", "gate": "-"}, {"a": "F", "b": "I", "gate": "-"}, {"a": "G", "b": "L", "gate": "-"}]}, {"name": "The Narrows", "start": "A", "end": "H", "routes": [{"a": "A", "b": "E", "gate": "-"}, {"a": "B", "b": "E", "gate": "-"}, {"a": "B", "b": "G", "gate": "s"}, {"a": "F", "b": "I", "gate": "s"}, {"a": "F", "b": "K", "gate": "-"}, {"a": "G", "b": "K", "gate": "-"}, {"a": "H", "b": "L", "gate": "-"}, {"a": "I", "b": "J", "gate": "m"}, {"a": "J", "b": "K", "gate": "-"}, {"a": "K", "b": "L", "gate": "-"}]}, {"name": "Lantern Sound", "start": "E", "end": "L", "routes": [{"a": "A", "b": "B", "gate": "-"}, {"a": "A", "b": "F", "gate": "m"}, {"a": "B", "b": "C", "gate": "-"}, {"a": "C", "b": "D", "gate": "-"}, {"a": "C", "b": "F", "gate": "-"}, {"a": "C", "b": "G", "gate": "s"}, {"a": "D", "b": "H", "gate": "-"}, {"a": "E", "b": "F", "gate": "-"}, {"a": "F", "b": "I", "gate": "m"}, {"a": "G", "b": "H", "gate": "-"}, {"a": "I", "b": "J", "gate": "-"}, {"a": "J", "b": "K", "gate": "m"}, {"a": "K", "b": "L", "gate": "-"}]}]
+const el = id => document.getElementById(id)
+const example = ['AEBGKJIFKLH', 'AEBGKFI']
+const cards = [...document.querySelectorAll('article')]
+const phase = step => step%2 ? 'Day' : 'Night'
+const gateName = {s:'sun', m:'moon'}
+let chart, runs, timer
+const track = el('track')
+const play = el('play')
+
+function crossing(route, step) {
+  const a = route[step-1], b = route[step]
+  return chart.routes.find(r => (r.a===a && r.b===b) || (r.a===b && r.b===a))
+}
+
+// The piece stays at the last legal dock when a player tries a closed gate.
+function trace(route) {
+  const used = new Set()
+  const steps = [{dock:chart.start, note:'Ready at '+chart.start}]
+  let ending = 'Stopped at '+route.at(-1)
+  for (let i=1; i<route.length; i++) {
+    const edge = crossing(route,i)
+    const a = route[i-1], b = route[i]
+    let problem
+    if (!edge) problem = 'No route'
+    else if (used.has(edge)) problem = 'Already sailed'
+    else if (edge.gate!=='-' && edge.gate!==(i%2?'s':'m')) problem = 'Closed '+gateName[edge.gate]+' gate'
+    const leg = a+' → '+b
+    if (problem) {
+      steps.push({dock:a, failed:true, edge, note:leg+' · '+problem})
+      ending = 'Blocked on '+i
+      break
+    }
+    used.add(edge)
+    const next = chart.routes.filter(r=>!used.has(r) && (r.a===b || r.b===b))
+    const complete = used.size===chart.routes.length && b===chart.end
+    const stuck = !complete && !next.some(r=>r.gate==='-' || r.gate===(i%2?'m':'s'))
+    let note = leg+' · Arrive at '+(i%2?'night':'daybreak')
+    if (complete) ending = 'Solved'
+    else if (stuck) ending = 'Stranded at '+b
+    if (i===route.length-1 && (complete||stuck)) note = leg+' · '+ending
+    steps.push({dock:b,edge,note})
+  }
+  return {steps,ending,route:route.slice(0,steps.length)}
+}
+
+function position(dock) {
+  const n = dock.charCodeAt(0)-65
+  return [(n%4)*69+24,Math.floor(n/4)*67+25]
+}
+
+function draw(card, run, tick) {
+  const step = Math.min(tick,run.steps.length-1)
+  const shown = run.steps[step]
+  const old = new Set(run.steps.slice(1,step).map(move=>move.edge))
+  const docks = new Set()
+  let sea='', gates='', islands=''
+  for (const edge of chart.routes) {
+    const {a,b,gate} = edge
+    docks.add(a)
+    docks.add(b)
+    const [x,y] = position(a), [u,v] = position(b)
+    let style = old.has(edge)?'trail':''
+    const active = edge===shown.edge
+    if (active) style = shown.failed?'attempt':'trail'
+    sea += `<line class="${style}" x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="#81a5ad" stroke-width="${active?8:4}" stroke-dasharray="${style?'none':'4 5'}"/>`
+    if (gate==='-') continue
+    const cx=(x+u)/2, cy=(y+v)/2
+    gates += `<circle cx="${cx}" cy="${cy}" r="13" fill="#fffdf2"/><text class="${gate==='s'?'sun':'moon'}" x="${cx}" y="${cy+7}">${gate==='s'?'☀':'☽'}</text>`
+  }
+  for (const dock of docks) {
+    const [x,y] = position(dock), here = dock===shown.dock
+    const color = here ? shown.failed?'#b63d23':'#00695d' : '#0b3347'
+    if (dock===chart.end) islands+=`<circle cx="${x}" cy="${y}" r="21" fill="none" stroke="#0b3347" stroke-width="2"/>`
+    islands+=`<circle cx="${x}" cy="${y}" r="16" fill="${here?color:'#fffdf5'}" stroke="${color}" stroke-width="${here?4:2}"/><text x="${x}" y="${y+5}" style="fill:${here?'white':color}">${dock}</text>`
+  }
+  card.querySelector('svg').innerHTML = sea+gates+islands
+  const info=card.querySelector('.tale')
+  info.classList.toggle('bad',!!shown.failed)
+  info.textContent = tick>step ? run.ending+' · '+shown.note.split(' · ')[0] : shown.note
+}
+
+function pause() {
+  clearInterval(timer)
+  timer=null
+  play.textContent=+track.value===+track.max?'Replay':'Play'
+}
+
+function display(step) {
+  track.value=step
+  el('step').textContent=step ? 'Crossing '+step+' of '+track.max+' · '+phase(step)+' departure' : 'At the starting dock · Day'
+  el('prev').disabled=step===0
+  el('next').disabled=step===+track.max
+  runs.forEach((run,i)=>draw(cards[i],run,step))
+  if (step===+track.max) pause()
+}
+
+function edit() {
+  pause()
+  el('review').hidden=true
+  el('edit').hidden=true
+  el('compare').hidden=false
+  el('intro').hidden=el('guide').hidden=false
+  el('feedback').removeAttribute('href')
+  cards.forEach(card=>card.querySelector('input').readOnly=false)
+}
+
+function reset() {
+  edit()
+  chart=maps[el('map').selectedIndex]
+  el('legend').textContent='Start at '+chart.start+' · Finish at '+chart.end+' · '+chart.routes.length+' crossings. Sun on odd moves, moon on even. Use each line once.'
+  for (const card of cards) {
+    card.querySelector('input').value=chart.start
+    draw(card,trace(chart.start),0)
+  }
+}
+
+function compare() {
+  const paths=cards.map(card=>card.querySelector('input').value.toUpperCase().replace(/[\s,→-]/g,''))
+  for (const [i,path] of paths.entries()) {
+    const invalid = path[0]!==chart.start ? 'Start at '+chart.start+'.' :
+      /[^A-L]/.test(path)?'Use dock letters A to L only.' :
+      path.length<2?'Add at least one crossing.':''
+    if (invalid) {
+      const card=cards[i]
+      card.querySelector('.tale').textContent=invalid
+      card.querySelector('.tale').classList.add('bad')
+      card.querySelector('input').focus()
+      return
+    }
+  }
+  runs=paths.map(trace)
+  const [a,b] = runs.map(r=>r.route)
+  const sample = chart===maps[1] && a===example[0] && b===example[1]
+  const first=[...a].findIndex((letter,i)=>i<b.length && b[i]!==letter)
+  const last=Math.max(...runs.map(r=>r.steps.length-1))
+  const message=first>0?'First split: crossing '+first+' from '+paths[0][first-1]+'.':
+    a===b?'Same route in both logs.':'One log stops before the other.'
+  const blocked=runs.flatMap((r,i)=>r.steps.at(-1).failed?['Player '+'AB'[i]+' · '+r.ending.toLowerCase()+'.']:[])
+  el('finding').textContent=[sample?'Example.':'',message,...blocked].filter(Boolean).join(' ')
+  cards.forEach((card,i)=>{
+    const field=card.querySelector('input')
+    field.value=paths[i]
+    field.readOnly=true
+  })
+  el('compare').hidden=true
+  el('intro').hidden=el('guide').hidden=true
+  el('review').hidden=false
+  el('edit').hidden=false
+  const notes=['Paper replay · '+chart.name, ...runs.map((r,i)=>'AB'[i]+': '+r.route+' ('+r.ending+')'),
+    message,'','Did two people play the paper map?','What did the replay help you notice?','What was confusing?']
+  el('feedback').hidden=sample
+  if (sample) el('feedback').removeAttribute('href')
+  else el('feedback').href='https://github.com/Lz020316/sundial-strait/issues/new?title=Paper%20pair%20playtest&body='+encodeURIComponent(notes.join('\n'))
+  track.max=last
+  pause()
+  const failures = runs.filter(r=>r.steps.at(-1).failed).map(r=>r.steps.length-1)
+  display(failures.length ? Math.min(...failures) : first>0 ? first : last)
+  play.focus({preventScroll:true})
+}
+
+for(const [i,c] of maps.entries()) el('map').add(new Option('0'+(i+1)+' · '+c.name,i))
+el('map').onchange=reset
+el('reset').onclick=reset
+el('compare').onclick=compare
+el('example').onclick=()=>{
+  el('map').selectedIndex=1
+  reset()
+  el('a').value=example[0]
+  el('b').value=example[1]
+  compare()
+}
+el('edit').onclick=()=>{edit();el('a').focus()}
+function seek(n){pause();display(n)}
+track.oninput=()=>seek(+track.value)
+el('prev').onclick=()=>seek(+track.value-1)
+el('next').onclick=()=>seek(+track.value+1)
+play.onclick=()=>{
+  if (timer) return pause()
+  if (+track.value===+track.max) display(0)
+  play.textContent='Pause'
+  timer=setInterval(()=>display(+track.value+1),1000)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+reset()
+
+</script>
+</html>
