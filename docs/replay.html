@@ -108,10 +108,15 @@ footer{border-top:1px solid #578298;padding-top:15px;margin-top:20px}
  <label id="step" for="track"></label>
  <input id="track" type="range" min="0" value="0" step="1">
  <div id="control"><button class="secondary" id="prev" aria-label="Previous crossing">←</button><button id="play">Play</button><button class="secondary" id="next" aria-label="Next crossing">→</button></div>
- <nav><button class="secondary" id="showNotes" aria-expanded="false" aria-controls="report">Select notes to copy</button><a id="feedback" target="_blank" rel="noreferrer">Share playtest notes ↗</a></nav>
- <textarea id="report" hidden readonly rows="8" aria-label="Select your notes to copy"></textarea>
+ <nav><button class="secondary" id="showNotes" aria-expanded="false" aria-controls="report">Write playtest notes</button><a id="feedback" target="_blank" rel="noreferrer">Public GitHub draft ↗</a></nav>
+ <div id="draft" hidden>
+  <label for="report">Add your answers below. Leave out names and contact details.</label>
+  <textarea id="report" rows="10" autocomplete="off"></textarea>
+  <nav><button id="shareNotes" hidden>Share via apps</button><button class="secondary" id="selectNotes">Select all to copy</button></nav>
+  <p id="shareStatus" role="status"></p>
+ </div>
 </section>
-<p id="privacy">Routes stay on this device. Clear both to erase. GitHub opens a public draft for review.</p>
+<p id="privacy">Share your notes with whoever invited you to play. The GitHub link opens a public draft with routes and blank questions only. Editing or clearing routes erases your notes here.</p>
 <footer><a href="playtest.html">Solo playtest</a><a href="./#daily">Daily puzzle</a></footer>
 </main>
 <dialog id="duet" aria-labelledby="seat">
@@ -234,7 +239,7 @@ function display(step) {
 function edit() {
   pause()
   el('review').hidden=true
-  el('report').hidden=true
+  el('draft').hidden=true
   el('report').value=''
   el('edit').hidden=true
   el('compare').hidden=false
@@ -286,10 +291,12 @@ function compare(shared=false) {
   el('review').hidden=false
   el('edit').hidden=false
   const notes=[(shared?'Shared device':'Paper replay')+' · '+chart.name, ...runs.map((r,i)=>'AB'[i]+': '+r.route+' ('+r.ending+')'),
-    message,'','How many people actually played?','How many had played the solo web game before?','What did the replay help you notice?','What was confusing?']
+    message,'','How many people actually played?','How many had played the solo web game before?','What did the replay help you notice?','What was confusing?','May we include your anonymous answers in a publisher pitch?']
   el('feedback').hidden=el('showNotes').hidden=sample
   el('report').value=sample?'':notes.join('\n')
-  el('report').hidden=true
+  el('draft').hidden=true
+  el('shareStatus').textContent=''
+  el('shareNotes').hidden=typeof navigator.share!=='function'
   el('showNotes').setAttribute('aria-expanded','false')
   if (sample) el('feedback').removeAttribute('href')
   else el('feedback').href='https://github.com/Lz020316/sundial-strait/issues/new?title=Paper%20pair%20playtest&body='+encodeURIComponent(notes.join('\n'))
@@ -398,10 +405,28 @@ el('lock').onclick=()=>{
 }
 el('ready').onclick=startTurn
 el('showNotes').onclick=()=>{
-  const notes=el('report')
-  notes.hidden=!notes.hidden
-  el('showNotes').setAttribute('aria-expanded',String(!notes.hidden))
-  if (!notes.hidden) {notes.focus();notes.select()}
+  const draft=el('draft')
+  draft.hidden=!draft.hidden
+  el('showNotes').setAttribute('aria-expanded',String(!draft.hidden))
+  if (!draft.hidden) el('report').focus()
+}
+el('selectNotes').onclick=()=>{
+  el('report').focus()
+  el('report').select()
+}
+el('shareNotes').onclick=async()=>{
+  const text=el('report').value.trim()
+  const status=el('shareStatus')
+  status.textContent=''
+  if (!text) {
+    status.textContent='Write a note first.'
+    return
+  }
+  try {
+    await navigator.share({title:'Sundial Strait playtest',text})
+  } catch (error) {
+    if (error.name!=='AbortError') status.textContent='Sharing unavailable. Select the notes and copy them instead.'
+  }
 }
 
 function seek(n){pause();display(n)}
