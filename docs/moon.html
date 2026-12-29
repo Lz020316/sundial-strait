@@ -70,7 +70,9 @@ h2{font-size:2rem;color:#ffda8c;margin:.25rem 0 1.5rem}
  section{align-self:start}.bar{flex-wrap:wrap;gap:8px}.bar button{min-width:68px;padding:0 8px}
 }
 @media(prefers-reduced-motion:reduce){.bob{animation:none}#boat{transition:none}}
-#grid{grid-template-columns:repeat(3,1fr)}#poll{display:inline-block;color:#aef2d6;font-weight:650;font-size:.9rem;padding:15px 4px 10px;text-underline-offset:3px}
+#grid{grid-template-columns:repeat(3,1fr)}#poll + a{display:none}
+#poll:not([hidden]) + a{display:inline-block}
+#poll,#poll + a{color:#aef2d6;font-weight:650;font-size:.9rem;padding:13px 6px 10px;text-underline-offset:3px}
 section:has(#poll:not([hidden])){padding-bottom:6px}
 section:has(#poll:not([hidden])) #message{min-height:1.4em}
 
@@ -103,6 +105,7 @@ section:has(#poll:not([hidden])) #message{min-height:1.4em}
   #message {line-height:1.1}
   .bar button,#logbook button {min-height:24px}
 }
+#studio a{color:#aef2d6;text-underline-offset:3px}
 </style>
 <main>
   <header>
@@ -146,7 +149,8 @@ section:has(#poll:not([hidden])) #message{min-height:1.4em}
       <button id="undo">Undo</button><button id="reset">Restart</button><button id="hint">Hint</button>
       <button id="next" hidden>Next chart</button>
     </div>
-    <a id="poll" href="https://github.com/Lz020316/sundial-strait/issues/1" target="_blank" rel="noreferrer" hidden>Want more? Public GitHub poll ↗</a>
+    <a id="poll" href="https://github.com/Lz020316/sundial-strait/issues/1" target="_blank" rel="noreferrer" hidden>Player poll ↗</a>
+    <a href="https://github.com/Lz020316/sundial-strait#three-chart-pilot" target="_blank" rel="noreferrer">Commission three charts ↗</a>
   </section>
 </main>
 <dialog aria-labelledby="heading">
@@ -157,6 +161,7 @@ section:has(#poll:not([hidden])) #message{min-height:1.4em}
     <p>Every trip flips day and night. You start by day. A blue moon means sail by night. Unmarked routes are always open.</p>
     <p>One moon gate moves between charts. Can you spot which one? Progress lasts until you refresh or close the page.</p>
     <p>Stranded? Undo a trip, restart, or ask for a hint. Use Tab and Enter to sail by keyboard. Press Z to undo.</p>
+    <p id="studio"><a href="https://github.com/Lz020316/sundial-strait#three-chart-pilot" target="_blank" rel="noreferrer">Commission three charts ↗</a></p>
   </div>
   <div id="grid"></div>
 </dialog>
@@ -316,6 +321,8 @@ el('charts').onclick=()=>showMenu(true)
 el('help').onclick=()=>showMenu(false)
 el('close').onclick=()=>modal.close()
 if (self!==top) {
+  el('studio').remove()
+  el('poll').nextElementSibling.remove()
   const back=el('poll')
   back.removeAttribute('target')
   back.href='./#daily'

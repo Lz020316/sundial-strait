@@ -64,6 +64,16 @@ Two lighthouses flash every four and six minutes. Guess when they will next ligh
 
 **[Request a quote for a custom puzzle or non-exclusive licence](https://github.com/Lz020316/sundial-strait/issues/new?title=Sundial%20Strait%20%7C%20Publishing%20enquiry&body=Where%20would%20the%20puzzle%20appear%2C%20and%20should%20it%20stay%20the%20same%20or%20change%20each%20day%3F%0A%0A)**. Tell us the format and how often the puzzle should change. For example, “One fixed puzzle for our Friday newsletter, with a printable answer key.” GitHub enquiries are public. Leave out personal details and unpublished material. An enquiry grants no publishing rights.
 
+### Three-chart pilot
+
+[Play Moon Shift on a phone](https://lz020316.github.io/sundial-strait/moon.html). After solving the first chart, try the same opening on the second. Only one moon gate moved.
+
+**Commission a new set.** Pick one rule to vary across three new charts. The paid pilot includes a standalone HTML file, three annotated solutions and a check that each chart has exactly one solution. The existing web game stays online. Native packaging and store release are separate.
+
+**How to review it.** Open the file offline on a phone and a desktop. Follow each answer from start to finish, then try a closed gate. The ferry should stay put until you choose a legal crossing.
+
+[Ask for a fixed-fee quote](https://github.com/Lz020316/sundial-strait/issues/new?title=Sundial%20Strait%20%7C%20Three-chart%20pilot&body=Platform%20%28mobile%20browser%20or%20desktop%29%3A%0APreferred%20launch%20week%3A%0AWhat%20should%20change%20between%20charts%3F%0A%0AThis%20issue%20is%20public.%20Please%20leave%20out%20email%20addresses%2C%20player%20data%2C%20budgets%20and%20confidential%20material.%20We%20can%20use%20your%20public%20business%20contact%20page%20for%20a%20written%20quote.). GitHub issues are public. Share only the target platform, launch week and rule change. We agree on price and usage in writing before work starts.
+
 ### Browser game compatibility
 
 **[Run the TV browser check](https://lz020316.github.io/sundial-strait/tv.html)** on the screen where you play. Try an arrow key, a gamepad button and a four-second H.264 clip. An arrow can move focus even if the browser never sees a gamepad. The page reports these separately and sends no input data.
