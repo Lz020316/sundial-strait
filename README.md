@@ -2,6 +2,8 @@
 
 **[Play today's puzzle](https://lz020316.github.io/sundial-strait/#daily)** · [Start with the first chart](https://lz020316.github.io/sundial-strait/#chart-1) · [Offline version and gameplay clip](https://github.com/Lz020316/sundial-strait/releases/latest)
 
+**Publishing an offline collection?** You can link to the game and try the download. Please get written permission before bundling or redistributing a copy. [Ask for a fixed-fee quote](https://github.com/Lz020316/sundial-strait/issues/new?title=Sundial%20Strait%20%7C%20Offline%20distribution%20enquiry&body=Where%20would%20players%20get%20the%20offline%20copy%20%28for%20example%2C%20a%20desktop%20arcade%20or%20a%20school%20kiosk%29%3F%0AWhich%20devices%20and%20controls%20should%20it%20support%3F%0AHow%20often%20would%20you%20ship%20updates%3F%0A%0AThis%20request%20is%20public.%20Please%20omit%20personal%20details%2C%20budgets%20and%20private%20material.%20A%20quote%20request%20is%20for%20discussion%20only.) and describe the device and distribution channel. GitHub requests are public.
+
 <img src="daily.jpg" width="240" align="right" alt="Ferry puzzle with a day route, moon gate and lighthouse">
 
 The lighthouse is one crossing away. Take it too early and you could strand your ferry.
