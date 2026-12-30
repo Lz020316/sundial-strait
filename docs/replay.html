@@ -73,9 +73,19 @@ footer{border-top:1px solid #578298;padding-top:15px;margin-top:20px}
 #helm [role=button]{cursor:pointer}
 #helm [role=button]:focus-visible{outline:none;stroke:#b33718;stroke-width:4}
 #clock{color:#005b53}
-#curtain{text-align:center;padding:26px 0 18px}
-#curtain h3{font:italic bold 2rem Georgia,serif;margin:0 0 12px;color:var(--gold)}
-#curtain p{max-width:29ch;margin:0 auto 22px}
+#curtain{text-align:center;padding:12px 0 4px}
+#curtain h3{font:italic bold 1.85rem Georgia,serif;margin:0 0 8px;color:var(--gold)}
+#curtain p{max-width:31ch;margin:0 auto 12px}
+.linkBox{padding:12px 0;margin-top:14px;border-top:1px solid #578298}
+.linkBox small{display:block;line-height:1.35;color:#cee3e7;margin-top:7px}
+.linkBox input{width:100%;background:#e4f6ef;color:var(--ink);padding:9px;margin-top:6px}
+#invite button{background:var(--mint)}
+#returnLink{margin:0 0 12px}
+#invalid{color:var(--gold);font-weight:700}
+@media(max-height:500px) and (min-width:600px){
+ #curtain{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:14px}
+ #invite{padding:8px 14px;border:0;border-left:1px solid #578298;margin:0}
+}
 #report{width:100%;box-sizing:border-box;color:#fff;border:1px solid #87b9cd;margin-top:12px;font:inherit;font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere;background:#10425a;padding:10px;border-radius:9px;user-select:text}
 #review nav{gap:10px}
 #pairPoll{margin:0 0 14px;padding:12px 14px;background:#0d3b4f;border-left:3px solid var(--mint)}
@@ -91,8 +101,9 @@ footer{border-top:1px solid #578298;padding-top:15px;margin-top:20px}
 <main>
 <header><a href="./">← Sundial Strait</a><a href="https://github.com/Lz020316/sundial-strait/releases/tag/paper-01" target="_blank" rel="noreferrer">Print the maps ↗</a></header>
 <h1>Where did our routes split?</h1>
-<button id="pair" aria-haspopup="dialog">Play on one phone</button>
-<p id="intro">Or solve the same map on paper and enter both routes.</p>
+<p id="invalid" role="alert" hidden>That link is incomplete or invalid. Ask for a fresh link or start a new game.</p>
+<button id="pair" aria-haspopup="dialog">Play with a friend</button>
+<p id="intro">Pass one phone, send a challenge link, or enter both routes from paper.</p>
 <div class="row pick">
   <select id="map" aria-label="Paper map"></select>
   <button class="secondary" id="example" aria-label="Try an example">Example</button>
@@ -111,6 +122,11 @@ footer{border-top:1px solid #578298;padding-top:15px;margin-top:20px}
  <label id="step" for="track"></label>
  <input id="track" type="range" min="0" value="0" step="1">
  <div id="control"><button class="secondary" id="prev" aria-label="Previous crossing">←</button><button id="play">Play</button><button class="secondary" id="next" aria-label="Next crossing">→</button></div>
+ <div class="linkBox" id="returnLink" hidden>
+  <button class="secondary">Copy replay link</button>
+  <small role="status">Send both routes back to Player A. Your notes stay here.</small>
+  <input type="url" readonly aria-label="Replay link" hidden>
+ </div>
  <aside id="pairPoll" hidden>
   <a href="https://anonpolls.com/poll/4705" target="_blank" rel="noopener noreferrer">Played together? Answer one question ↗</a>
   <p>Optional for adults. No login. One vote per pair. AnonPolls limits votes by network. Only totals are public and may be shared with publishers.</p>
@@ -139,9 +155,17 @@ footer{border-top:1px solid #578298;padding-top:15px;margin-top:20px}
   <nav><button id="backOne" class="secondary">Undo</button><button id="lock">Finish turn</button></nav>
  </div>
  <section id="curtain" hidden>
-  <h3>Pass the phone</h3>
-  <p>Player A’s route is hidden. Player B, try the same map on your own.</p>
-  <button id="ready">Start Player B</button>
+  <div>
+   <h3>Pass the phone</h3>
+   <p>Player A’s route is hidden. Player B, try the same map on your own.</p>
+   <button id="ready">Start Player B</button>
+  </div>
+  <div class="linkBox" id="invite">
+   <p>Playing apart?</p>
+   <button>Copy challenge link</button>
+   <small role="status">Send the map and your route to a friend. The game hides your moves until they finish.</small>
+   <input type="url" readonly aria-label="Challenge link" hidden>
+  </div>
  </section>
 </dialog>
 
@@ -245,6 +269,8 @@ function display(step) {
 
 function edit() {
   pause()
+  el('invalid').hidden=true
+  el('returnLink').hidden=true
   el('review').hidden=true
   el('draft').hidden=true
   el('report').value=''
@@ -265,7 +291,7 @@ function reset() {
   }
 }
 
-function compare(shared=false) {
+function compare(mode='Paper replay') {
   const paths=cards.map(card=>card.querySelector('input').value.toUpperCase().replace(/[\s,→-]/g,''))
   for (const [i,path] of paths.entries()) {
     const invalid = path[0]!==chart.start ? 'Start at '+chart.start+'.' :
@@ -297,15 +323,18 @@ function compare(shared=false) {
   el('intro').hidden=el('guide').hidden=true
   el('review').hidden=false
   el('edit').hidden=false
-  const notes=[(shared?'Shared device':'Paper replay')+' · '+chart.name, ...runs.map((r,i)=>'AB'[i]+': '+r.route+' ('+r.ending+')'),
+  const notes=[mode+' · '+chart.name, ...runs.map((r,i)=>'AB'[i]+': '+r.route+' ('+r.ending+')'),
     message,'','How many people actually played?','How many had played the solo web game before?','What did the replay help you notice?','What was confusing?','May we include your anonymous answers in a publisher pitch?']
-  el('pairPoll').hidden=el('feedback').hidden=el('showNotes').hidden=sample
-  el('report').value=sample?'':notes.join('\n')
+  // A shared replay is only a view. The pair can give feedback from the original comparison.
+  const viewOnly=sample || mode==='Shared replay'
+  el('pairPoll').hidden=el('feedback').hidden=el('showNotes').hidden=viewOnly
+  el('report').value=viewOnly?'':notes.join('\n')
+  if (mode==='Two devices') prepareLink('returnLink',[a,b])
   el('draft').hidden=true
   el('shareStatus').textContent=''
   el('shareNotes').hidden=typeof navigator.share!=='function'
   el('showNotes').setAttribute('aria-expanded','false')
-  if (sample) el('feedback').removeAttribute('href')
+  if (viewOnly) el('feedback').removeAttribute('href')
   else el('feedback').href='https://github.com/Lz020316/sundial-strait/issues/new?title=Paper%20pair%20playtest&body='+encodeURIComponent(notes.join('\n'))
   track.max=last
   pause()
@@ -326,10 +355,74 @@ el('example').onclick=()=>{
   compare()
 }
 el('edit').onclick=()=>{edit();el('a').focus()}
-// A pair plays the same chart on one device. Only compare after both turns end.
+// Keep moves in the URL fragment. Anyone with the link can decode the moves.
+function linkHash(paths) {
+  return '#duo1-'+maps.indexOf(chart)+'-'+btoa(paths.join('.')).replace(/=+$/,'')
+}
+
+function prepareLink(id,paths) {
+  const box=el(id)
+  const field=box.querySelector('input')
+  const status=box.querySelector('small')
+  const button=box.querySelector('button')
+  box.hidden=false
+  field.hidden=true
+  field.value='https://lz020316.github.io/sundial-strait/replay.html'+linkHash(paths)
+  status.dataset.initial ??= status.textContent
+  status.textContent=status.dataset.initial
+  button.onclick=async()=>{
+    const url=field.value
+    try {
+      await navigator.clipboard.writeText(url)
+      if (url===field.value) status.textContent='Copied. Paste the link into a message to your friend.'
+    } catch {
+      if (url!==field.value || !button.getClientRects().length) return
+      status.textContent='Select and copy the link below.'
+      field.hidden=false
+      field.focus()
+      field.select()
+    }
+  }
+}
+
+// Accept only moves the turn controls can produce, including a final closed gate.
+function playable(path) {
+  if (!/^[A-L]{2,}$/.test(path) || path[0]!==chart.start || path.length>chart.routes.length+1) return false
+  const {steps}=trace(path)
+  const edges=steps.slice(1).map(s=>s.edge)
+  return steps.length===path.length && edges.every(Boolean) && new Set(edges).size===edges.length
+}
+
+function openLink() {
+  if (location.hash==='#pair') return el('pair').click()
+  if (!location.hash.startsWith('#duo')) return
+  const match=/^#duo1-(\d)-([A-Za-z0-9]{3,40})$/.exec(location.hash)
+  let paths=[]
+  if (match && maps[+match[1]]) {
+    el('map').selectedIndex=+match[1]
+    reset()
+    try { paths=atob(match[2]).split('.') } catch { /* An incomplete link is handled below. */ }
+  }
+  if (!paths.length || paths.length>2 || !paths.every(playable) || linkHash(paths)!==location.hash) {
+    el('invalid').hidden=false
+    return
+  }
+  if (paths.length===1) {
+    logA=paths[0]
+    remote=true
+    duet.showModal()
+    startTurn()
+  } else {
+    el('a').value=paths[0]
+    el('b').value=paths[1]
+    compare('Shared replay')
+    el('finding').scrollIntoView({block:'center'})
+  }
+}
+
 const duet = el('duet')
 const helm = el('helm')
-let logA = '', voyage = ''
+let logA = '', voyage = '', remote=false
 
 function updateTurn() {
   const run = trace(voyage)
@@ -365,7 +458,7 @@ function updateTurn() {
   el('count').textContent = (tick - Number(!!current.failed))+' / '+chart.routes.length+' sailed'
   el('backOne').disabled = !tick
   el('lock').disabled = !tick
-  el('lock').textContent = logA ? 'Compare routes' : 'Pass to B'
+  el('lock').textContent = logA ? 'Compare routes' : 'Pass or send'
 }
 
 function startTurn() {
@@ -380,13 +473,17 @@ function startTurn() {
 
 el('pair').onclick=()=>{
   logA=''
+  remote=false
+  el('invalid').hidden=true
   pause()
   duet.showModal()
   startTurn()
 }
 el('leave').onclick=()=>duet.close()
 duet.onclose=()=>{
+  if (duet.open) return
   logA=voyage=''
+  remote=false
   helm.querySelector('svg').replaceChildren()
   helm.querySelector('.tale').textContent=''
 }
@@ -397,9 +494,10 @@ el('backOne').onclick=()=>{
 el('lock').onclick=()=>{
   if (!logA) {
     logA=voyage
+    prepareLink('invite',[logA])
     el('voyage').hidden=true
     el('curtain').hidden=false
-    el('seat').textContent='Player B'
+    el('seat').textContent='Ready for Player B'
     el('ready').focus()
     return
   }
@@ -407,7 +505,7 @@ el('lock').onclick=()=>{
   edit()
   el('a').value=logA
   el('b').value=voyage
-  compare(true)
+  compare(remote?'Two devices':'Shared device')
   el('finding').scrollIntoView({block:'center'})
 }
 el('ready').onclick=startTurn
@@ -448,7 +546,12 @@ play.onclick=()=>{
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 reset()
-if (location.hash==='#pair') el('pair').click()
+openLink()
+window.addEventListener('hashchange',()=>{
+  if (duet.open) duet.close()
+  reset()
+  openLink()
+})
 
 </script>
 </html>

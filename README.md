@@ -42,7 +42,7 @@ Two lighthouses flash every four and six minutes. Guess when they will next ligh
 
 ### Puzzle feedback
 
-**[Pass the phone](https://lz020316.github.io/sundial-strait/replay.html#pair)** · Two people, one map, no printer. Take turns plotting a route, then replay the crossing where you split. Select the notes to share privately with the person who invited you, or post a public GitHub playtest report. Both are optional.
+**[Challenge a friend](https://lz020316.github.io/sundial-strait/replay.html#pair)** · Two people, one map. Choose **Pass or send** after your turn. Hand over your phone or select **Copy challenge link** and send it to a friend. On a separate device, they can sail the same map, compare routes and send you a replay. The links carry the map and moves only. Anyone with a link can read the moves.
 
 **[Paper test for two](https://lz020316.github.io/sundial-strait/replay.html)** · Pick one of the [three printable maps](https://github.com/Lz020316/sundial-strait/releases/tag/paper-01) and solve it separately on two sheets. Write down the last move you tried, even if it failed. Enter both routes on one phone and replay them together. Did you spot the turn where you took different paths? Two players can leave one shared report after comparing their routes. No names needed. A GitHub post is public and shows the account you post from.
 
