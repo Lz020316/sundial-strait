@@ -56,7 +56,11 @@ Two lighthouses flash every four and six minutes. Guess when they will next ligh
 
 ### For publishers
 
+[Watch the first puzzle in 12 seconds](https://lz020316.github.io/sundial-strait/media/sundial-landscape.mp4) · [Watch on a phone in 16 seconds](https://lz020316.github.io/sundial-strait/media/sundial-portrait.mp4). Both clips are silent and show the solution.
+
 [Try the five-crossing introduction](https://lz020316.github.io/sundial-strait/#chart-1). Sail to the lighthouse on your second move and you’ll leave three routes untouched. Tap **Undo** and find a way to finish all five.
+
+**For two players.** [Take turns on Gull Cove](https://lz020316.github.io/sundial-strait/replay.html#pair). Pass the phone or send a challenge link. Once both players finish, compare the first turn where their routes split.
 
 **Daily puzzle for one website.** [Today's challenge](https://lz020316.github.io/sundial-strait/#daily) changes at 00:00 UTC. The proposed 30-day pilot has a fixed fee and covers a non-exclusive licence for a single HTML file on mobile and desktop browsers.
 
