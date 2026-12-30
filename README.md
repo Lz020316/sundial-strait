@@ -56,13 +56,24 @@ Two lighthouses flash every four and six minutes. Guess when they will next ligh
 
 ### For publishers
 
+[Try the five-crossing introduction](https://lz020316.github.io/sundial-strait/#chart-1). Sail to the lighthouse on your second move and you’ll leave three routes untouched. Tap **Undo** and find a way to finish all five.
+
+**Daily puzzle for one website.** [Today's challenge](https://lz020316.github.io/sundial-strait/#daily) changes at 00:00 UTC. The proposed 30-day pilot covers a non-exclusive licence for a single HTML file on mobile and desktop browsers.
+
+**Got this link by email?** Copy these two lines into your reply. A rough start month is enough. We can work out the frame size later.
+
+```text
+Could you quote a 30-day fixed fee for
+Sundial Strait on one website?
+```
+
+Or [request a quote on GitHub](https://github.com/Lz020316/sundial-strait/issues/new?title=Sundial%20Strait%20%7C%2030-day%20daily%20puzzle%20pilot&body=Please%20quote%20a%2030-day%20non-exclusive%20daily%20puzzle%20for%20one%20website.%0A%0AFirst%20day%20%28UTC%29%3A%0AWhere%20will%20it%20run%20%28embedded%20frame%20or%20separate%20page%29%3F%0ASmallest%20playable%20area%20in%20pixels%20%28width%20%C3%97%20height%29%3A%0ACan%20the%20game%20save%20progress%20between%20visits%3F%20Yes%20%2F%20no%20%2F%20unsure%0A%0APublic%20request.%20Please%20omit%20private%20links%2C%20account%20details%20and%20personal%20contacts.). GitHub posts are public. Leave out private links and contact details. Publishing requires a separate written agreement.
+
 **One puzzle per issue.** [Chart 4](https://lz020316.github.io/sundial-strait/#chart-4) has seven crossings and one solution. [The Detour](https://lz020316.github.io/sundial-strait/#detour) adds one stop and a second way to finish. Each link stays fixed, so a Friday newsletter still makes sense on Monday.
 
 [Preview the first newsletter puzzle and its answer](https://lz020316.github.io/sundial-strait/newsletter/). The four-issue series includes maps, HTML and plain text.
 
-**A daily slot.** [Today's challenge](https://lz020316.github.io/sundial-strait/#daily) changes at 00:00 UTC. The game runs in a single HTML file on mobile and desktop. For a print edition, [preview three puzzles on paper](https://github.com/Lz020316/sundial-strait/releases/tag/paper-01).
-
-**[Ask for a fixed-fee, 30-day pilot](https://github.com/Lz020316/sundial-strait/issues/new?title=Sundial%20Strait%20%7C%2030-day%20daily%20puzzle%20pilot&body=Please%20quote%20a%2030-day%20non-exclusive%20daily%20puzzle%20for%20one%20website.%0A%0AFirst%20day%20%28UTC%29%3A%0AWhere%20will%20it%20run%20%28embedded%20frame%20or%20separate%20page%29%3F%0ASmallest%20playable%20area%20in%20pixels%20%28width%20%C3%97%20height%29%3A%0ACan%20the%20game%20save%20progress%20between%20visits%3F%20Yes%20%2F%20no%20%2F%20unsure%0A%0APublic%20request.%20Please%20omit%20private%20links%2C%20account%20details%20and%20personal%20contacts.)** on one website. The proposed non-exclusive licence covers the daily puzzle in a browser. Tell us the start date and frame size. Requests are public. Publishing requires a separate written agreement.
+**For print.** [Preview three solo puzzles](https://github.com/Lz020316/sundial-strait/releases/tag/paper-01) or [try the French game for two (PDF)](https://github.com/Lz020316/sundial-strait/releases/download/paper-01/Sundial-Strait-Duo-FR.pdf). Print pages 1 and 2 on separate sheets. Each partner sees a different set of clues. Page 3 holds the solutions.
 
 **What if your site blocks storage?** Players can finish the puzzle and copy their result, but a refresh clears progress. The result links back to the original game. Mention any link restrictions in your request.
 
