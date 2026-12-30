@@ -139,7 +139,7 @@ footer{border-top:1px solid #578298;padding-top:15px;margin-top:20px}
   <p id="shareStatus" role="status"></p>
  </div>
 </section>
-<p id="privacy">Share your notes with whoever invited you to play. The GitHub link opens a public draft with routes and blank questions only. Editing or clearing routes erases your notes here.</p>
+<p id="privacy" hidden>Share your notes with whoever invited you to play. The GitHub link opens a public draft with routes and blank questions only. Editing or clearing routes erases your notes here.</p>
 <footer><a href="playtest.html">Solo playtest</a><a href="./#daily">Daily puzzle</a></footer>
 </main>
 <dialog id="duet" aria-labelledby="seat">
@@ -270,6 +270,7 @@ function display(step) {
 function edit() {
   pause()
   el('invalid').hidden=true
+  el('privacy').hidden=true
   el('returnLink').hidden=true
   el('review').hidden=true
   el('draft').hidden=true
@@ -327,7 +328,7 @@ function compare(mode='Paper replay') {
     message,'','How many people actually played?','How many had played the solo web game before?','What did the replay help you notice?','What was confusing?','May we include your anonymous answers in a publisher pitch?']
   // A shared replay is only a view. The pair can give feedback from the original comparison.
   const viewOnly=sample || mode==='Shared replay'
-  el('pairPoll').hidden=el('feedback').hidden=el('showNotes').hidden=viewOnly
+  el('pairPoll').hidden=el('feedback').hidden=el('showNotes').hidden=el('privacy').hidden=viewOnly
   el('report').value=viewOnly?'':notes.join('\n')
   if (mode==='Two devices') prepareLink('returnLink',[a,b])
   el('draft').hidden=true
