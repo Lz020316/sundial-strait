@@ -58,13 +58,14 @@ Two lighthouses flash every four and six minutes. Guess when they will next ligh
 
 [Try the five-crossing introduction](https://lz020316.github.io/sundial-strait/#chart-1). Sail to the lighthouse on your second move and you’ll leave three routes untouched. Tap **Undo** and find a way to finish all five.
 
-**Daily puzzle for one website.** [Today's challenge](https://lz020316.github.io/sundial-strait/#daily) changes at 00:00 UTC. The proposed 30-day pilot covers a non-exclusive licence for a single HTML file on mobile and desktop browsers.
+**Daily puzzle for one website.** [Today's challenge](https://lz020316.github.io/sundial-strait/#daily) changes at 00:00 UTC. The proposed 30-day pilot has a fixed fee and covers a non-exclusive licence for a single HTML file on mobile and desktop browsers.
 
-**Got this link by email?** Copy these two lines into your reply. A rough start month is enough. We can work out the frame size later.
+**Got this link by email?** Copy this question into your reply. A rough start month is enough. We can work out the frame size later.
 
 ```text
-Could you quote a 30-day fixed fee for
-Sundial Strait on one website?
+What would 30 days
+of Sundial Strait
+cost for one site?
 ```
 
 Or [request a quote on GitHub](https://github.com/Lz020316/sundial-strait/issues/new?title=Sundial%20Strait%20%7C%2030-day%20daily%20puzzle%20pilot&body=Please%20quote%20a%2030-day%20non-exclusive%20daily%20puzzle%20for%20one%20website.%0A%0AFirst%20day%20%28UTC%29%3A%0AWhere%20will%20it%20run%20%28embedded%20frame%20or%20separate%20page%29%3F%0ASmallest%20playable%20area%20in%20pixels%20%28width%20%C3%97%20height%29%3A%0ACan%20the%20game%20save%20progress%20between%20visits%3F%20Yes%20%2F%20no%20%2F%20unsure%0A%0APublic%20request.%20Please%20omit%20private%20links%2C%20account%20details%20and%20personal%20contacts.). GitHub posts are public. Leave out private links and contact details. Publishing requires a separate written agreement.
