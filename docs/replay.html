@@ -71,7 +71,7 @@ footer{border-top:1px solid #578298;padding-top:15px;margin-top:20px}
 #helm svg{display:block;height:auto;max-height:42svh;margin:0 auto 6px;touch-action:manipulation}
 #helm .tale{min-height:1.45em;margin:4px 0 0}
 #helm [role=button]{cursor:pointer}
-#helm [role=button]:focus-visible{outline:none;stroke:#b33718;stroke-width:4}
+#helm [role=button]:focus-visible{outline:none;stroke:#0b3347;stroke-width:6}
 #clock{color:#005b53}
 #curtain{text-align:center;padding:12px 0 4px}
 #curtain h3{font:italic bold 1.85rem Georgia,serif;margin:0 0 8px;color:var(--gold)}
@@ -156,7 +156,7 @@ footer{border-top:1px solid #578298;padding-top:15px;margin-top:20px}
    <div class="row"><strong id="clock"></strong><span id="count"></span></div>
    <p class="tale" role="status"></p>
   </section>
-  <p id="hint">Tap a ringed dock. Each trip flips day and night. Sun gates open by day, moon gates at night.</p>
+  <p id="hint" role="status"></p>
   <nav><button id="backOne" class="secondary">Undo</button><button id="lock">Finish turn</button></nav>
  </div>
  <section id="curtain" hidden>
@@ -191,6 +191,10 @@ function crossing(route, step) {
   return chart.routes.find(r => (r.a===a && r.b===b) || (r.a===b && r.b===a))
 }
 
+function gateOpen(edge, step) {
+  return edge.gate==='-' || edge.gate===(step%2?'s':'m')
+}
+
 // The piece stays at the last legal dock when a player tries a closed gate.
 function trace(route) {
   const used = new Set()
@@ -202,7 +206,7 @@ function trace(route) {
     let problem
     if (!edge) problem = 'No route'
     else if (used.has(edge)) problem = 'Already sailed'
-    else if (edge.gate!=='-' && edge.gate!==(i%2?'s':'m')) problem = 'Closed '+gateName[edge.gate]+' gate'
+    else if (!gateOpen(edge,i)) problem = 'Closed '+gateName[edge.gate]+' gate'
     const leg = a+' → '+b
     if (problem) {
       steps.push({dock:a, failed:true, edge, note:leg+' · '+problem})
@@ -212,7 +216,7 @@ function trace(route) {
     used.add(edge)
     const next = chart.routes.filter(r=>!used.has(r) && (r.a===b || r.b===b))
     const complete = used.size===chart.routes.length && b===chart.end
-    const stuck = !complete && !next.some(r=>r.gate==='-' || r.gate===(i%2?'m':'s'))
+    const stuck = !complete && !next.some(r=>gateOpen(r,i+1))
     let note = leg+' · Arrive at '+(i%2?'night':'daybreak')
     if (complete) ending = 'Solved'
     else if (stuck) ending = 'Stranded at '+b
@@ -442,22 +446,39 @@ const duet = el('duet')
 const helm = el('helm')
 let logA = '', voyage = '', remote=false
 
+function turnHint(current, open, closed, left, action) {
+  if (current.failed) return 'You stayed at '+current.dock+'. Undo to try again or choose “'+action+'”.'
+  if (!left) return 'All routes sailed! Choose “'+action+'” to finish.'
+  if (!open.length) {
+    const reason = closed.length ? 'Gate to '+closed.join(' and ')+' closed.' : 'No way out.'
+    return reason+' '+left+(left===1?' route':' routes')+' left. Undo or choose “'+action+'”.'
+  }
+  if (left===chart.routes.length) return 'Tap the solid green ring at '+open.join(' or ')+'. Each crossing switches day and night.'
+  const warning = closed.length ? 'The dashed ring at '+closed.join(' and ')+' marks a closed gate.' : 'Sun gates open by day, moon gates at night.'
+  return 'Sail to '+open.join(' or ')+'. '+warning
+}
+
 function updateTurn() {
   const run = trace(voyage)
   const tick = voyage.length - 1
   const current = run.steps.at(-1)
-  const sailed = new Set(run.steps.slice(1).map(step => step.edge))
+  const sailed = new Set(run.steps.slice(1).filter(step=>!step.failed).map(step=>step.edge))
   // Keep a closed gate tappable: the attempted move explains a wrong turn in replay.
   const finished = run.ending==='Solved' || current.failed
   const targets = finished ? [] : chart.routes
     .filter(edge => !sailed.has(edge) && [edge.a, edge.b].includes(current.dock))
-    .map(edge => edge.a===current.dock ? edge.b : edge.a)
+  const open = [], closed = []
   draw(helm, run, tick)
-  for (const dock of targets) {
+  for (const edge of targets) {
+    const dock = edge.a===current.dock ? edge.b : edge.a
+    const available = gateOpen(edge,tick+1)
+    if (available) open.push(dock)
+    else closed.push(dock)
     const [x,y] = position(dock)
     const ring = document.createElementNS('http://www.w3.org/2000/svg','circle')
-    for (const [key,value] of Object.entries({cx:x,cy:y,r:21,fill:'transparent',stroke:'#007465',
-         'stroke-width':4,tabindex:0,role:'button','aria-label':'Sail to '+dock})) ring.setAttribute(key,value)
+    const label = 'Sail to '+dock+(available?'':', '+gateName[edge.gate]+' gate closed')
+    for (const [key,value] of Object.entries({cx:x,cy:y,r:21,fill:'transparent',class:available?'trail':'attempt',
+         'stroke-width':4,tabindex:0,role:'button','aria-label':label})) ring.setAttribute(key,value)
     const travel = () => {
       voyage += dock
       updateTurn()
@@ -473,10 +494,11 @@ function updateTurn() {
     helm.querySelector('svg').append(ring)
   }
   el('clock').textContent = !targets.length ? run.ending : phase(tick+1)+' · From '+current.dock
-  el('count').textContent = (tick - Number(!!current.failed))+' / '+chart.routes.length+' sailed'
+  el('count').textContent = sailed.size+' / '+chart.routes.length+' sailed'
   el('backOne').disabled = !tick
   el('lock').disabled = !tick
   el('lock').textContent = logA ? 'Compare routes' : 'Pass or send'
+  el('hint').textContent = turnHint(current,open,closed,chart.routes.length-sailed.size,el('lock').textContent)
 }
 
 function startTurn() {
@@ -484,7 +506,7 @@ function startTurn() {
   el('curtain').hidden=true
   el('voyage').hidden=false
   el('seat').textContent='Player '+(logA?'B':'A')+' · '+chart.name
-  el('goal').textContent='Start at '+chart.start+'. Sail all '+chart.routes.length+' routes once and finish at the double ring ('+chart.end+').'
+  el('goal').textContent='Start at '+chart.start+'. Sail all '+chart.routes.length+' routes once and finish at '+chart.end+'.'
   updateTurn()
   el('seat').focus()
 }
